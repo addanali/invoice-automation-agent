@@ -1,0 +1,4457 @@
+{
+  "invoice_0001.pdf": {
+    "layout": "classic",
+    "vendor": "Davis and Sons",
+    "invoice_number": "INV-0001",
+    "date": "03/05/2025",
+    "date_iso": "2025-03-05",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Police agent every",
+        "quantity": 8,
+        "unit_price": 391.18,
+        "line_total": 3129.44
+      },
+      {
+        "description": "Development say quality",
+        "quantity": 5,
+        "unit_price": 9.25,
+        "line_total": 46.25
+      },
+      {
+        "description": "Throughout beautiful instead",
+        "quantity": 3,
+        "unit_price": 462.53,
+        "line_total": 1387.59
+      }
+    ],
+    "subtotal": 4563.28,
+    "tax": 365.06,
+    "issue": null,
+    "total": 4928.34,
+    "expected_total": 4928.34
+  },
+  "invoice_0002.pdf": {
+    "layout": "ledger",
+    "vendor": "Lewis LLC",
+    "invoice_number": "INV-0002",
+    "date": "08.03.2025",
+    "date_iso": "2025-03-08",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Measure ago current",
+        "quantity": 5,
+        "unit_price": 106.89,
+        "line_total": 534.45
+      },
+      {
+        "description": "Practice nation determine",
+        "quantity": 4,
+        "unit_price": 225.59,
+        "line_total": 902.36
+      },
+      {
+        "description": "Operation speak according",
+        "quantity": 2,
+        "unit_price": 65.78,
+        "line_total": 131.56
+      },
+      {
+        "description": "South recently future",
+        "quantity": 7,
+        "unit_price": 68.38,
+        "line_total": 478.66
+      }
+    ],
+    "subtotal": 2047.03,
+    "tax": 409.41,
+    "issue": null,
+    "total": 2456.44,
+    "expected_total": 2456.44
+  },
+  "invoice_0003.pdf": {
+    "layout": "letterhead",
+    "vendor": "Wood and Sons",
+    "invoice_number": "INV-0003",
+    "date": "2025-01-02",
+    "date_iso": "2025-01-02",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Bill here grow",
+        "quantity": 6,
+        "unit_price": 400.65,
+        "line_total": 2403.9
+      },
+      {
+        "description": "Gas enough analysis",
+        "quantity": 5,
+        "unit_price": 33.47,
+        "line_total": 167.35
+      },
+      {
+        "description": "Least by two",
+        "quantity": 12,
+        "unit_price": 306.08,
+        "line_total": 3672.96
+      },
+      {
+        "description": "Bad fall pick",
+        "quantity": 9,
+        "unit_price": 86.8,
+        "line_total": 781.2
+      },
+      {
+        "description": "Those gun court",
+        "quantity": 7,
+        "unit_price": 56.64,
+        "line_total": 396.48
+      },
+      {
+        "description": "Attorney product significant",
+        "quantity": 9,
+        "unit_price": 197.13,
+        "line_total": 1774.17
+      },
+      {
+        "description": "World talk term",
+        "quantity": 11,
+        "unit_price": 410.35,
+        "line_total": 4513.85
+      },
+      {
+        "description": "Herself law street",
+        "quantity": 6,
+        "unit_price": 383.37,
+        "line_total": 2300.22
+      }
+    ],
+    "subtotal": 16010.13,
+    "tax": 3041.92,
+    "issue": null,
+    "total": 19052.05,
+    "expected_total": 19052.05
+  },
+  "invoice_0004.pdf": {
+    "layout": "classic",
+    "vendor": "Edwards, Rios and Foster",
+    "invoice_number": "INV-0004",
+    "date": "07/15/2024",
+    "date_iso": "2024-07-15",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Prove reduce raise",
+        "quantity": 2,
+        "unit_price": 35.03,
+        "line_total": 70.06
+      },
+      {
+        "description": "Author play move",
+        "quantity": 11,
+        "unit_price": 154.35,
+        "line_total": 1697.85
+      },
+      {
+        "description": "Each left establish",
+        "quantity": 5,
+        "unit_price": 57.29,
+        "line_total": 286.45
+      },
+      {
+        "description": "Understand read detail",
+        "quantity": 4,
+        "unit_price": 71.19,
+        "line_total": 284.76
+      },
+      {
+        "description": "Food shoulder argue",
+        "quantity": 7,
+        "unit_price": 187.17,
+        "line_total": 1310.19
+      },
+      {
+        "description": "Start source husband",
+        "quantity": 8,
+        "unit_price": 421.6,
+        "line_total": 3372.8
+      },
+      {
+        "description": "At tree note",
+        "quantity": 6,
+        "unit_price": 111.59,
+        "line_total": 669.54
+      }
+    ],
+    "subtotal": 7691.65,
+    "tax": 615.33,
+    "issue": null,
+    "total": 8306.98,
+    "expected_total": 8306.98
+  },
+  "invoice_0005.pdf": {
+    "layout": "ledger",
+    "vendor": "Campos Inc",
+    "invoice_number": "INV-0005",
+    "date": null,
+    "date_iso": null,
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Trip learn enter",
+        "quantity": 4,
+        "unit_price": 444.2,
+        "line_total": 1776.8
+      },
+      {
+        "description": "East no enjoy",
+        "quantity": 5,
+        "unit_price": 464.94,
+        "line_total": 2324.7
+      },
+      {
+        "description": "Once today human",
+        "quantity": 11,
+        "unit_price": 429.69,
+        "line_total": 4726.59
+      },
+      {
+        "description": "Despite young meeting",
+        "quantity": 2,
+        "unit_price": 404.2,
+        "line_total": 808.4
+      }
+    ],
+    "subtotal": 9636.49,
+    "tax": 1927.3,
+    "issue": "missing_field",
+    "missing_field": "date",
+    "total": 11563.79,
+    "expected_total": 11563.79
+  },
+  "invoice_0006.pdf": {
+    "layout": "letterhead",
+    "vendor": "Mckay Ltd",
+    "invoice_number": "INV-0006",
+    "date": "2024-06-24",
+    "date_iso": "2024-06-24",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Check civil quite",
+        "quantity": 12,
+        "unit_price": 165.43,
+        "line_total": 1985.16
+      },
+      {
+        "description": "Others his other",
+        "quantity": 3,
+        "unit_price": 307.94,
+        "line_total": 923.82
+      },
+      {
+        "description": "Life edge network",
+        "quantity": 7,
+        "unit_price": 181.91,
+        "line_total": 1273.37
+      },
+      {
+        "description": "Wall quite boy",
+        "quantity": 11,
+        "unit_price": 455.99,
+        "line_total": 5015.89
+      },
+      {
+        "description": "Those seem shoulder",
+        "quantity": 9,
+        "unit_price": 148.92,
+        "line_total": 1340.28
+      },
+      {
+        "description": "Future fall citizen",
+        "quantity": 11,
+        "unit_price": 217.52,
+        "line_total": 2392.72
+      }
+    ],
+    "subtotal": 12931.24,
+    "tax": 2456.94,
+    "issue": "wrong_total",
+    "total": 15398.34,
+    "expected_total": 15388.18
+  },
+  "invoice_0007.pdf": {
+    "layout": "classic",
+    "vendor": "Cabrera-Spence",
+    "invoice_number": "INV-0007",
+    "date": "08/22/2024",
+    "date_iso": "2024-08-22",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Enjoy may condition",
+        "quantity": 1,
+        "unit_price": 211.73,
+        "line_total": 211.73
+      },
+      {
+        "description": "Tree that fear",
+        "quantity": 7,
+        "unit_price": 180.46,
+        "line_total": 1263.22
+      },
+      {
+        "description": "Police participant check",
+        "quantity": 2,
+        "unit_price": 143.26,
+        "line_total": 286.52
+      },
+      {
+        "description": "Several much single",
+        "quantity": 10,
+        "unit_price": 475.49,
+        "line_total": 4754.9
+      },
+      {
+        "description": "Morning a food",
+        "quantity": 6,
+        "unit_price": 144.34,
+        "line_total": 866.04
+      },
+      {
+        "description": "Affect upon these",
+        "quantity": 11,
+        "unit_price": 332.17,
+        "line_total": 3653.87
+      },
+      {
+        "description": "Story film around",
+        "quantity": 7,
+        "unit_price": 426.29,
+        "line_total": 2984.03
+      },
+      {
+        "description": "There water beat",
+        "quantity": 8,
+        "unit_price": 98.63,
+        "line_total": 789.04
+      }
+    ],
+    "subtotal": 14809.35,
+    "tax": 1184.75,
+    "issue": null,
+    "total": 15994.1,
+    "expected_total": 15994.1
+  },
+  "invoice_0008.pdf": {
+    "layout": "ledger",
+    "vendor": "Vaughn, Marquez and Ross",
+    "invoice_number": "INV-0008",
+    "date": "28.09.2024",
+    "date_iso": "2024-09-28",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Mouth call process",
+        "quantity": 4,
+        "unit_price": 493.23,
+        "line_total": 1972.92
+      },
+      {
+        "description": "Water close month",
+        "quantity": 9,
+        "unit_price": 358.22,
+        "line_total": 3223.98
+      },
+      {
+        "description": "Parent who up",
+        "quantity": 5,
+        "unit_price": 494.56,
+        "line_total": 2472.8
+      }
+    ],
+    "subtotal": 7669.7,
+    "tax": 1533.94,
+    "issue": null,
+    "total": 9203.64,
+    "expected_total": 9203.64
+  },
+  "invoice_0009.pdf": {
+    "layout": "letterhead",
+    "vendor": "Young, Caldwell and Lewis",
+    "invoice_number": "INV-0009",
+    "date": "2025-08-21",
+    "date_iso": "2025-08-21",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Public health tonight",
+        "quantity": 10,
+        "unit_price": 266.75,
+        "line_total": 2667.5
+      },
+      {
+        "description": "Later easy ask",
+        "quantity": 6,
+        "unit_price": 148.73,
+        "line_total": 892.38
+      },
+      {
+        "description": "Again network open",
+        "quantity": 3,
+        "unit_price": 338.92,
+        "line_total": 1016.76
+      },
+      {
+        "description": "According remain arrive",
+        "quantity": 8,
+        "unit_price": 64.57,
+        "line_total": 516.56
+      },
+      {
+        "description": "Attack all form",
+        "quantity": 1,
+        "unit_price": 76.85,
+        "line_total": 76.85
+      }
+    ],
+    "subtotal": 5170.05,
+    "tax": 982.31,
+    "issue": null,
+    "total": 6152.36,
+    "expected_total": 6152.36
+  },
+  "invoice_0010.pdf": {
+    "layout": "classic",
+    "vendor": "White-Ford",
+    "invoice_number": "INV-0010",
+    "date": "06/05/2024",
+    "date_iso": "2024-06-05",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Car very number",
+        "quantity": 3,
+        "unit_price": 450.96,
+        "line_total": 1352.88
+      },
+      {
+        "description": "Line six space",
+        "quantity": 7,
+        "unit_price": 395.86,
+        "line_total": 2771.02
+      },
+      {
+        "description": "Couple best issue",
+        "quantity": 2,
+        "unit_price": 257.16,
+        "line_total": 514.32
+      },
+      {
+        "description": "Interest level rock",
+        "quantity": 7,
+        "unit_price": 395.52,
+        "line_total": 2768.64
+      },
+      {
+        "description": "Pull worker better",
+        "quantity": 8,
+        "unit_price": 351.76,
+        "line_total": 2814.08
+      },
+      {
+        "description": "I fund technology",
+        "quantity": 5,
+        "unit_price": 367.56,
+        "line_total": 1837.8
+      },
+      {
+        "description": "Eat couple large",
+        "quantity": 1,
+        "unit_price": 450.83,
+        "line_total": 450.83
+      }
+    ],
+    "subtotal": 12509.57,
+    "tax": 1000.77,
+    "issue": null,
+    "total": 13510.34,
+    "expected_total": 13510.34
+  },
+  "invoice_0011.pdf": {
+    "layout": "ledger",
+    "vendor": "Bernard, Cowan and Peters",
+    "invoice_number": "INV-0011",
+    "date": "27.04.2024",
+    "date_iso": "2024-04-27",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Themselves away space",
+        "quantity": 9,
+        "unit_price": 497.09,
+        "line_total": 4473.81
+      },
+      {
+        "description": "Task better present",
+        "quantity": 5,
+        "unit_price": 425.06,
+        "line_total": 2125.3
+      },
+      {
+        "description": "Music address behavior",
+        "quantity": 6,
+        "unit_price": 78.1,
+        "line_total": 468.6
+      },
+      {
+        "description": "Send door image",
+        "quantity": 5,
+        "unit_price": 289.92,
+        "line_total": 1449.6
+      },
+      {
+        "description": "Loss ten total",
+        "quantity": 3,
+        "unit_price": 302.35,
+        "line_total": 907.05
+      },
+      {
+        "description": "Clearly able hospital",
+        "quantity": 1,
+        "unit_price": 478.23,
+        "line_total": 478.23
+      },
+      {
+        "description": "Unit size expect",
+        "quantity": 12,
+        "unit_price": 177.61,
+        "line_total": 2131.32
+      }
+    ],
+    "subtotal": 12033.91,
+    "tax": 2406.78,
+    "issue": null,
+    "total": 14440.69,
+    "expected_total": 14440.69
+  },
+  "invoice_0012.pdf": {
+    "layout": "letterhead",
+    "vendor": "Cunningham, Stewart and Green",
+    "invoice_number": "INV-0012",
+    "date": "2025-05-27",
+    "date_iso": "2025-05-27",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Responsibility choice father",
+        "quantity": 3,
+        "unit_price": 337.71,
+        "line_total": 1013.13
+      },
+      {
+        "description": "Why often my",
+        "quantity": 2,
+        "unit_price": 414.79,
+        "line_total": 829.58
+      },
+      {
+        "description": "Security arm once",
+        "quantity": 5,
+        "unit_price": 423.74,
+        "line_total": 2118.7
+      },
+      {
+        "description": "Me system church",
+        "quantity": 9,
+        "unit_price": 404.09,
+        "line_total": 3636.81
+      },
+      {
+        "description": "Whether bag control",
+        "quantity": 4,
+        "unit_price": 105.16,
+        "line_total": 420.64
+      },
+      {
+        "description": "Organization push dog",
+        "quantity": 6,
+        "unit_price": 110.87,
+        "line_total": 665.22
+      },
+      {
+        "description": "Build three east",
+        "quantity": 9,
+        "unit_price": 352.57,
+        "line_total": 3173.13
+      },
+      {
+        "description": "Organization people information",
+        "quantity": 1,
+        "unit_price": 397.52,
+        "line_total": 397.52
+      }
+    ],
+    "subtotal": 12254.73,
+    "tax": 2328.4,
+    "issue": null,
+    "total": 14583.13,
+    "expected_total": 14583.13
+  },
+  "invoice_0013.pdf": {
+    "layout": "classic",
+    "vendor": "Ibarra-Suarez",
+    "invoice_number": "INV-0013",
+    "date": "11/27/2024",
+    "date_iso": "2024-11-27",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Prove fire enter",
+        "quantity": 1,
+        "unit_price": 78.31,
+        "line_total": 78.31
+      },
+      {
+        "description": "Capital population lead",
+        "quantity": 6,
+        "unit_price": 206.53,
+        "line_total": 1239.18
+      },
+      {
+        "description": "Upon very act",
+        "quantity": 4,
+        "unit_price": 42.96,
+        "line_total": 171.84
+      },
+      {
+        "description": "Perform none beyond",
+        "quantity": 4,
+        "unit_price": 376.82,
+        "line_total": 1507.28
+      },
+      {
+        "description": "Mrs media car",
+        "quantity": 2,
+        "unit_price": 61.13,
+        "line_total": 122.26
+      }
+    ],
+    "subtotal": 3118.87,
+    "tax": 249.51,
+    "issue": "wrong_total",
+    "total": 3449.0,
+    "expected_total": 3368.38
+  },
+  "invoice_0014.pdf": {
+    "layout": "ledger",
+    "vendor": "Davis Group",
+    "invoice_number": "INV-0014",
+    "date": "11.03.2024",
+    "date_iso": "2024-03-11",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Hard citizen street",
+        "quantity": 9,
+        "unit_price": 87.41,
+        "line_total": 786.69
+      },
+      {
+        "description": "Region particularly would",
+        "quantity": 3,
+        "unit_price": 437.37,
+        "line_total": 1312.11
+      },
+      {
+        "description": "Pressure account stage",
+        "quantity": 8,
+        "unit_price": 365.31,
+        "line_total": 2922.48
+      },
+      {
+        "description": "Federal professional voice",
+        "quantity": 3,
+        "unit_price": 178.7,
+        "line_total": 536.1
+      },
+      {
+        "description": "Care break blood",
+        "quantity": 9,
+        "unit_price": 402.53,
+        "line_total": 3622.77
+      },
+      {
+        "description": "Network evening painting",
+        "quantity": 7,
+        "unit_price": 143.8,
+        "line_total": 1006.6
+      },
+      {
+        "description": "Response data plant",
+        "quantity": 9,
+        "unit_price": 499.97,
+        "line_total": 4499.73
+      },
+      {
+        "description": "Enough major town",
+        "quantity": 12,
+        "unit_price": 457.11,
+        "line_total": 5485.32
+      }
+    ],
+    "subtotal": 20171.8,
+    "tax": 4034.36,
+    "issue": null,
+    "total": 24206.16,
+    "expected_total": 24206.16
+  },
+  "invoice_0015.pdf": {
+    "layout": "letterhead",
+    "vendor": "Nolan and Sons",
+    "invoice_number": "INV-0015",
+    "date": null,
+    "date_iso": null,
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Stop analysis four",
+        "quantity": 5,
+        "unit_price": 266.48,
+        "line_total": 1332.4
+      },
+      {
+        "description": "Capital woman claim",
+        "quantity": 11,
+        "unit_price": 430.9,
+        "line_total": 4739.9
+      },
+      {
+        "description": "Kind relationship night",
+        "quantity": 6,
+        "unit_price": 292.11,
+        "line_total": 1752.66
+      },
+      {
+        "description": "Born war real",
+        "quantity": 9,
+        "unit_price": 300.88,
+        "line_total": 2707.92
+      },
+      {
+        "description": "Chance along hard",
+        "quantity": 2,
+        "unit_price": 167.46,
+        "line_total": 334.92
+      },
+      {
+        "description": "Need involve among",
+        "quantity": 4,
+        "unit_price": 46.96,
+        "line_total": 187.84
+      },
+      {
+        "description": "Half value win",
+        "quantity": 6,
+        "unit_price": 18.78,
+        "line_total": 112.68
+      }
+    ],
+    "subtotal": 11168.32,
+    "tax": 2121.98,
+    "issue": "missing_field",
+    "missing_field": "date",
+    "total": 13290.3,
+    "expected_total": 13290.3
+  },
+  "invoice_0016.pdf": {
+    "layout": "classic",
+    "vendor": null,
+    "invoice_number": "INV-0016",
+    "date": "07/21/2025",
+    "date_iso": "2025-07-21",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Radio project government",
+        "quantity": 10,
+        "unit_price": 149.32,
+        "line_total": 1493.2
+      },
+      {
+        "description": "Nice themselves wind",
+        "quantity": 1,
+        "unit_price": 51.52,
+        "line_total": 51.52
+      },
+      {
+        "description": "See understand door",
+        "quantity": 12,
+        "unit_price": 418.59,
+        "line_total": 5023.08
+      }
+    ],
+    "subtotal": 6567.8,
+    "tax": 525.42,
+    "issue": "missing_field",
+    "missing_field": "vendor",
+    "total": 7093.22,
+    "expected_total": 7093.22
+  },
+  "invoice_0017.pdf": {
+    "layout": "ledger",
+    "vendor": "Cochran, Adams and Cobb",
+    "invoice_number": "INV-0017",
+    "date": "22.08.2024",
+    "date_iso": "2024-08-22",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Thing agent say",
+        "quantity": 1,
+        "unit_price": 221.54,
+        "line_total": 221.54
+      },
+      {
+        "description": "Forward us soon",
+        "quantity": 2,
+        "unit_price": 341.95,
+        "line_total": 683.9
+      }
+    ],
+    "subtotal": 905.44,
+    "tax": 181.09,
+    "issue": null,
+    "total": 1086.53,
+    "expected_total": 1086.53
+  },
+  "invoice_0018.pdf": {
+    "layout": "letterhead",
+    "vendor": "Rasmussen LLC",
+    "invoice_number": "INV-0018",
+    "date": "2024-08-31",
+    "date_iso": "2024-08-31",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Blue the teach",
+        "quantity": 11,
+        "unit_price": 323.12,
+        "line_total": 3554.32
+      },
+      {
+        "description": "Develop staff least",
+        "quantity": 4,
+        "unit_price": 358.39,
+        "line_total": 1433.56
+      },
+      {
+        "description": "Figure somebody dinner",
+        "quantity": 3,
+        "unit_price": 479.05,
+        "line_total": 1437.15
+      },
+      {
+        "description": "Age cover foreign",
+        "quantity": 10,
+        "unit_price": 382.62,
+        "line_total": 3826.2
+      }
+    ],
+    "subtotal": 10251.23,
+    "tax": 1947.73,
+    "issue": null,
+    "total": 12198.96,
+    "expected_total": 12198.96
+  },
+  "invoice_0019.pdf": {
+    "layout": "classic",
+    "vendor": "Johnson-Carlson",
+    "invoice_number": null,
+    "date": "04/29/2025",
+    "date_iso": "2025-04-29",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Go meeting quickly",
+        "quantity": 8,
+        "unit_price": 271.77,
+        "line_total": 2174.16
+      },
+      {
+        "description": "Such former agree",
+        "quantity": 4,
+        "unit_price": 66.81,
+        "line_total": 267.24
+      },
+      {
+        "description": "Theory end oil",
+        "quantity": 2,
+        "unit_price": 436.87,
+        "line_total": 873.74
+      }
+    ],
+    "subtotal": 3315.14,
+    "tax": 265.21,
+    "issue": "missing_field",
+    "missing_field": "invoice_number",
+    "total": 3580.35,
+    "expected_total": 3580.35
+  },
+  "invoice_0020.pdf": {
+    "layout": "ledger",
+    "vendor": "Jones-Beck",
+    "invoice_number": "INV-0020",
+    "date": "28.12.2024",
+    "date_iso": "2024-12-28",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Generation skill job",
+        "quantity": 7,
+        "unit_price": 311.06,
+        "line_total": 2177.42
+      },
+      {
+        "description": "Worker break tonight",
+        "quantity": 12,
+        "unit_price": 40.5,
+        "line_total": 486.0
+      },
+      {
+        "description": "Couple and job",
+        "quantity": 11,
+        "unit_price": 433.24,
+        "line_total": 4765.64
+      },
+      {
+        "description": "Mind southern rather",
+        "quantity": 11,
+        "unit_price": 69.49,
+        "line_total": 764.39
+      },
+      {
+        "description": "Vote say culture",
+        "quantity": 1,
+        "unit_price": 268.86,
+        "line_total": 268.86
+      }
+    ],
+    "subtotal": 8462.31,
+    "tax": 1692.46,
+    "issue": null,
+    "total": 10154.77,
+    "expected_total": 10154.77
+  },
+  "invoice_0021.pdf": {
+    "layout": "letterhead",
+    "vendor": "Dixon Ltd",
+    "invoice_number": "INV-0021",
+    "date": "2024-12-13",
+    "date_iso": "2024-12-13",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Form finish summer",
+        "quantity": 2,
+        "unit_price": 167.95,
+        "line_total": 335.9
+      },
+      {
+        "description": "Rest feel finally",
+        "quantity": 4,
+        "unit_price": 129.65,
+        "line_total": 518.6
+      },
+      {
+        "description": "Impact i fast",
+        "quantity": 9,
+        "unit_price": 299.0,
+        "line_total": 2691.0
+      },
+      {
+        "description": "Camera inside wait",
+        "quantity": 3,
+        "unit_price": 281.48,
+        "line_total": 844.44
+      },
+      {
+        "description": "Quality total past",
+        "quantity": 3,
+        "unit_price": 187.54,
+        "line_total": 562.62
+      },
+      {
+        "description": "Feeling nature a",
+        "quantity": 8,
+        "unit_price": 168.71,
+        "line_total": 1349.68
+      },
+      {
+        "description": "Expert involve oil",
+        "quantity": 2,
+        "unit_price": 295.41,
+        "line_total": 590.82
+      },
+      {
+        "description": "Pressure let kind",
+        "quantity": 9,
+        "unit_price": 69.16,
+        "line_total": 622.44
+      }
+    ],
+    "subtotal": 7515.5,
+    "tax": 1427.95,
+    "issue": null,
+    "total": 8943.45,
+    "expected_total": 8943.45
+  },
+  "invoice_0022.pdf": {
+    "layout": "classic",
+    "vendor": "Watts, Stafford and Dalton",
+    "invoice_number": "INV-0022",
+    "date": "02/21/2024",
+    "date_iso": "2024-02-21",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "College be middle",
+        "quantity": 9,
+        "unit_price": 14.67,
+        "line_total": 132.03
+      },
+      {
+        "description": "Plan friend stand",
+        "quantity": 2,
+        "unit_price": 498.85,
+        "line_total": 997.7
+      },
+      {
+        "description": "Seem pull different",
+        "quantity": 4,
+        "unit_price": 113.99,
+        "line_total": 455.96
+      },
+      {
+        "description": "Current agency each",
+        "quantity": 7,
+        "unit_price": 323.26,
+        "line_total": 2262.82
+      },
+      {
+        "description": "Little sure authority",
+        "quantity": 8,
+        "unit_price": 145.08,
+        "line_total": 1160.64
+      },
+      {
+        "description": "Increase picture create",
+        "quantity": 7,
+        "unit_price": 43.42,
+        "line_total": 303.94
+      },
+      {
+        "description": "Recent manager during",
+        "quantity": 3,
+        "unit_price": 253.36,
+        "line_total": 760.08
+      }
+    ],
+    "subtotal": 6073.17,
+    "tax": 485.85,
+    "issue": null,
+    "total": 6559.02,
+    "expected_total": 6559.02
+  },
+  "invoice_0023.pdf": {
+    "layout": "ledger",
+    "vendor": "Salazar-Ball",
+    "invoice_number": "INV-0023",
+    "date": "03.01.2024",
+    "date_iso": "2024-01-03",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Those sing despite",
+        "quantity": 5,
+        "unit_price": 303.19,
+        "line_total": 1515.95
+      },
+      {
+        "description": "Sound receive let",
+        "quantity": 5,
+        "unit_price": 282.22,
+        "line_total": 1411.1
+      },
+      {
+        "description": "Newspaper true building",
+        "quantity": 12,
+        "unit_price": 483.74,
+        "line_total": 5804.88
+      },
+      {
+        "description": "Card let most",
+        "quantity": 9,
+        "unit_price": 438.76,
+        "line_total": 3948.84
+      },
+      {
+        "description": "Next fish sense",
+        "quantity": 12,
+        "unit_price": 323.94,
+        "line_total": 3887.28
+      }
+    ],
+    "subtotal": 16568.05,
+    "tax": 3313.61,
+    "issue": null,
+    "total": 19881.66,
+    "expected_total": 19881.66
+  },
+  "invoice_0024.pdf": {
+    "layout": "letterhead",
+    "vendor": "Washington, Allen and Gonzales",
+    "invoice_number": "INV-0024",
+    "date": "2024-06-07",
+    "date_iso": "2024-06-07",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Measure store natural",
+        "quantity": 5,
+        "unit_price": 147.67,
+        "line_total": 738.35
+      },
+      {
+        "description": "Today season listen",
+        "quantity": 1,
+        "unit_price": 384.57,
+        "line_total": 384.57
+      },
+      {
+        "description": "Else easy point",
+        "quantity": 12,
+        "unit_price": 360.33,
+        "line_total": 4323.96
+      }
+    ],
+    "subtotal": 5446.88,
+    "tax": 1034.91,
+    "issue": null,
+    "total": 6481.79,
+    "expected_total": 6481.79
+  },
+  "invoice_0025.pdf": {
+    "layout": "classic",
+    "vendor": "Evans-Price",
+    "invoice_number": "INV-0025",
+    "date": "03/03/2024",
+    "date_iso": "2024-03-03",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Require doctor from",
+        "quantity": 6,
+        "unit_price": 42.46,
+        "line_total": 254.76
+      },
+      {
+        "description": "Throw ball character",
+        "quantity": 1,
+        "unit_price": 387.84,
+        "line_total": 387.84
+      },
+      {
+        "description": "Him check degree",
+        "quantity": 8,
+        "unit_price": 334.54,
+        "line_total": 2676.32
+      },
+      {
+        "description": "Increase former letter",
+        "quantity": 9,
+        "unit_price": 108.17,
+        "line_total": 973.53
+      },
+      {
+        "description": "Artist strategy hope",
+        "quantity": 1,
+        "unit_price": 337.81,
+        "line_total": 337.81
+      },
+      {
+        "description": "Show watch affect",
+        "quantity": 2,
+        "unit_price": 126.78,
+        "line_total": 253.56
+      },
+      {
+        "description": "Thing offer local",
+        "quantity": 2,
+        "unit_price": 394.96,
+        "line_total": 789.92
+      }
+    ],
+    "subtotal": 5673.74,
+    "tax": 453.9,
+    "issue": null,
+    "total": 6127.64,
+    "expected_total": 6127.64
+  },
+  "invoice_0026.pdf": {
+    "layout": "ledger",
+    "vendor": "Taylor-Murray",
+    "invoice_number": "INV-0026",
+    "date": "10.03.2024",
+    "date_iso": "2024-03-10",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Through structure mrs",
+        "quantity": 4,
+        "unit_price": 269.61,
+        "line_total": 1078.44
+      },
+      {
+        "description": "Same son today",
+        "quantity": 2,
+        "unit_price": 378.34,
+        "line_total": 756.68
+      },
+      {
+        "description": "Major event magazine",
+        "quantity": 4,
+        "unit_price": 384.4,
+        "line_total": 1537.6
+      },
+      {
+        "description": "Home protect something",
+        "quantity": 10,
+        "unit_price": 31.04,
+        "line_total": 310.4
+      },
+      {
+        "description": "Right subject try",
+        "quantity": 10,
+        "unit_price": 58.72,
+        "line_total": 587.2
+      },
+      {
+        "description": "Wonder move trade",
+        "quantity": 7,
+        "unit_price": 435.81,
+        "line_total": 3050.67
+      },
+      {
+        "description": "Option production base",
+        "quantity": 10,
+        "unit_price": 375.42,
+        "line_total": 3754.2
+      }
+    ],
+    "subtotal": 11075.19,
+    "tax": 2215.04,
+    "issue": null,
+    "total": 13290.23,
+    "expected_total": 13290.23
+  },
+  "invoice_0027.pdf": {
+    "layout": "ledger",
+    "vendor": "Salazar-Ball",
+    "invoice_number": "INV-0023",
+    "date": "03.01.2024",
+    "date_iso": "2024-01-03",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Those sing despite",
+        "quantity": 5,
+        "unit_price": 303.19,
+        "line_total": 1515.95
+      },
+      {
+        "description": "Sound receive let",
+        "quantity": 5,
+        "unit_price": 282.22,
+        "line_total": 1411.1
+      },
+      {
+        "description": "Newspaper true building",
+        "quantity": 12,
+        "unit_price": 483.74,
+        "line_total": 5804.88
+      },
+      {
+        "description": "Card let most",
+        "quantity": 9,
+        "unit_price": 438.76,
+        "line_total": 3948.84
+      },
+      {
+        "description": "Next fish sense",
+        "quantity": 12,
+        "unit_price": 323.94,
+        "line_total": 3887.28
+      }
+    ],
+    "subtotal": 16568.05,
+    "tax": 3313.61,
+    "issue": "duplicate",
+    "total": 19881.66,
+    "expected_total": 19881.66,
+    "duplicate_of": "invoice_0023.pdf"
+  },
+  "invoice_0028.pdf": {
+    "layout": "classic",
+    "vendor": "Walker-Jones",
+    "invoice_number": "INV-0028",
+    "date": "11/19/2024",
+    "date_iso": "2024-11-19",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Anyone here deep",
+        "quantity": 4,
+        "unit_price": 443.91,
+        "line_total": 1775.64
+      },
+      {
+        "description": "Force seven here",
+        "quantity": 12,
+        "unit_price": 210.9,
+        "line_total": 2530.8
+      },
+      {
+        "description": "Sell story edge",
+        "quantity": 4,
+        "unit_price": 179.07,
+        "line_total": 716.28
+      },
+      {
+        "description": "Bank affect much",
+        "quantity": 7,
+        "unit_price": 90.77,
+        "line_total": 635.39
+      }
+    ],
+    "subtotal": 5658.11,
+    "tax": 452.65,
+    "issue": null,
+    "total": 6110.76,
+    "expected_total": 6110.76
+  },
+  "invoice_0029.pdf": {
+    "layout": "ledger",
+    "vendor": "Byrd, Rubio and Sanders",
+    "invoice_number": "INV-0029",
+    "date": "18.11.2025",
+    "date_iso": "2025-11-18",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Whatever american all",
+        "quantity": 5,
+        "unit_price": 304.64,
+        "line_total": 1523.2
+      },
+      {
+        "description": "Easy stuff perform",
+        "quantity": 6,
+        "unit_price": 497.74,
+        "line_total": 2986.44
+      },
+      {
+        "description": "Draw list boy",
+        "quantity": 2,
+        "unit_price": 11.1,
+        "line_total": 22.2
+      },
+      {
+        "description": "Way let eight",
+        "quantity": 8,
+        "unit_price": 412.08,
+        "line_total": 3296.64
+      },
+      {
+        "description": "Hard paper white",
+        "quantity": 10,
+        "unit_price": 70.52,
+        "line_total": 705.2
+      },
+      {
+        "description": "Responsibility sing clearly",
+        "quantity": 2,
+        "unit_price": 357.34,
+        "line_total": 714.68
+      },
+      {
+        "description": "Find official up",
+        "quantity": 4,
+        "unit_price": 336.53,
+        "line_total": 1346.12
+      }
+    ],
+    "subtotal": 10594.48,
+    "tax": 2118.9,
+    "issue": "wrong_total",
+    "total": 12757.83,
+    "expected_total": 12713.38
+  },
+  "invoice_0030.pdf": {
+    "layout": "letterhead",
+    "vendor": "Stanley-Jones",
+    "invoice_number": null,
+    "date": "2024-05-15",
+    "date_iso": "2024-05-15",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Resource away real",
+        "quantity": 2,
+        "unit_price": 165.09,
+        "line_total": 330.18
+      },
+      {
+        "description": "Physical big significant",
+        "quantity": 6,
+        "unit_price": 191.76,
+        "line_total": 1150.56
+      },
+      {
+        "description": "Sure outside building",
+        "quantity": 3,
+        "unit_price": 292.16,
+        "line_total": 876.48
+      },
+      {
+        "description": "Worker site girl",
+        "quantity": 9,
+        "unit_price": 466.07,
+        "line_total": 4194.63
+      }
+    ],
+    "subtotal": 6551.85,
+    "tax": 1244.85,
+    "issue": "missing_field",
+    "missing_field": "invoice_number",
+    "total": 7796.7,
+    "expected_total": 7796.7
+  },
+  "invoice_0031.pdf": {
+    "layout": "classic",
+    "vendor": "Bishop, Gray and Johnson",
+    "invoice_number": "INV-0031",
+    "date": "09/18/2025",
+    "date_iso": "2025-09-18",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Positive actually information",
+        "quantity": 11,
+        "unit_price": 351.64,
+        "line_total": 3868.04
+      },
+      {
+        "description": "Majority item gun",
+        "quantity": 1,
+        "unit_price": 442.69,
+        "line_total": 442.69
+      },
+      {
+        "description": "Through least check",
+        "quantity": 9,
+        "unit_price": 201.2,
+        "line_total": 1810.8
+      },
+      {
+        "description": "Computer miss practice",
+        "quantity": 11,
+        "unit_price": 72.88,
+        "line_total": 801.68
+      },
+      {
+        "description": "Pattern try simple",
+        "quantity": 3,
+        "unit_price": 178.32,
+        "line_total": 534.96
+      },
+      {
+        "description": "Let stay or",
+        "quantity": 2,
+        "unit_price": 75.14,
+        "line_total": 150.28
+      },
+      {
+        "description": "Focus early various",
+        "quantity": 12,
+        "unit_price": 367.56,
+        "line_total": 4410.72
+      },
+      {
+        "description": "Everything late seek",
+        "quantity": 3,
+        "unit_price": 183.48,
+        "line_total": 550.44
+      }
+    ],
+    "subtotal": 12569.61,
+    "tax": 1005.57,
+    "issue": "wrong_total",
+    "total": 13622.34,
+    "expected_total": 13575.18
+  },
+  "invoice_0032.pdf": {
+    "layout": "ledger",
+    "vendor": "Miller Ltd",
+    "invoice_number": "INV-0032",
+    "date": "11.09.2025",
+    "date_iso": "2025-09-11",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Surface consider deep",
+        "quantity": 12,
+        "unit_price": 229.71,
+        "line_total": 2756.52
+      },
+      {
+        "description": "Something future they",
+        "quantity": 4,
+        "unit_price": 455.55,
+        "line_total": 1822.2
+      },
+      {
+        "description": "Red everybody act",
+        "quantity": 11,
+        "unit_price": 178.0,
+        "line_total": 1958.0
+      }
+    ],
+    "subtotal": 6536.72,
+    "tax": 1307.34,
+    "issue": null,
+    "total": 7844.06,
+    "expected_total": 7844.06
+  },
+  "invoice_0033.pdf": {
+    "layout": "letterhead",
+    "vendor": "Rivera, Warner and Nelson",
+    "invoice_number": "INV-0033",
+    "date": null,
+    "date_iso": null,
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Image new drive",
+        "quantity": 5,
+        "unit_price": 38.29,
+        "line_total": 191.45
+      },
+      {
+        "description": "Live republican large",
+        "quantity": 2,
+        "unit_price": 420.68,
+        "line_total": 841.36
+      },
+      {
+        "description": "Admit family identify",
+        "quantity": 7,
+        "unit_price": 186.32,
+        "line_total": 1304.24
+      },
+      {
+        "description": "During professional hard",
+        "quantity": 1,
+        "unit_price": 7.32,
+        "line_total": 7.32
+      },
+      {
+        "description": "Network gas you",
+        "quantity": 6,
+        "unit_price": 90.73,
+        "line_total": 544.38
+      }
+    ],
+    "subtotal": 2888.75,
+    "tax": 548.86,
+    "issue": "missing_field",
+    "missing_field": "date",
+    "total": 3437.61,
+    "expected_total": 3437.61
+  },
+  "invoice_0034.pdf": {
+    "layout": "classic",
+    "vendor": "Lawrence, Wolf and Carlson",
+    "invoice_number": "INV-0034",
+    "date": "09/25/2024",
+    "date_iso": "2024-09-25",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Edge building court",
+        "quantity": 12,
+        "unit_price": 294.56,
+        "line_total": 3534.72
+      },
+      {
+        "description": "Build movie several",
+        "quantity": 9,
+        "unit_price": 467.46,
+        "line_total": 4207.14
+      },
+      {
+        "description": "Continue describe machine",
+        "quantity": 7,
+        "unit_price": 372.59,
+        "line_total": 2608.13
+      }
+    ],
+    "subtotal": 10349.99,
+    "tax": 828.0,
+    "issue": null,
+    "total": 11177.99,
+    "expected_total": 11177.99
+  },
+  "invoice_0035.pdf": {
+    "layout": "ledger",
+    "vendor": "Hill Inc",
+    "invoice_number": "INV-0035",
+    "date": "10.01.2024",
+    "date_iso": "2024-01-10",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Wonder strategy fast",
+        "quantity": 2,
+        "unit_price": 457.86,
+        "line_total": 915.72
+      },
+      {
+        "description": "Guess few remain",
+        "quantity": 3,
+        "unit_price": 362.55,
+        "line_total": 1087.65
+      }
+    ],
+    "subtotal": 2003.37,
+    "tax": 400.67,
+    "issue": null,
+    "total": 2404.04,
+    "expected_total": 2404.04
+  },
+  "invoice_0036.pdf": {
+    "layout": "letterhead",
+    "vendor": "Carlson, Montgomery and Rowe",
+    "invoice_number": "INV-0036",
+    "date": "2024-02-06",
+    "date_iso": "2024-02-06",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Network recently call",
+        "quantity": 6,
+        "unit_price": 386.75,
+        "line_total": 2320.5
+      },
+      {
+        "description": "Than make their",
+        "quantity": 9,
+        "unit_price": 102.05,
+        "line_total": 918.45
+      },
+      {
+        "description": "Off light key",
+        "quantity": 7,
+        "unit_price": 88.52,
+        "line_total": 619.64
+      },
+      {
+        "description": "Continue anything wait",
+        "quantity": 1,
+        "unit_price": 207.02,
+        "line_total": 207.02
+      },
+      {
+        "description": "Local state husband",
+        "quantity": 6,
+        "unit_price": 31.14,
+        "line_total": 186.84
+      },
+      {
+        "description": "Available picture approach",
+        "quantity": 6,
+        "unit_price": 142.67,
+        "line_total": 856.02
+      },
+      {
+        "description": "Chance none fight",
+        "quantity": 11,
+        "unit_price": 168.53,
+        "line_total": 1853.83
+      },
+      {
+        "description": "Yes budget share",
+        "quantity": 11,
+        "unit_price": 72.36,
+        "line_total": 795.96
+      }
+    ],
+    "subtotal": 7758.26,
+    "tax": 1474.07,
+    "issue": null,
+    "total": 9232.33,
+    "expected_total": 9232.33
+  },
+  "invoice_0037.pdf": {
+    "layout": "classic",
+    "vendor": null,
+    "invoice_number": "INV-0037",
+    "date": "12/28/2024",
+    "date_iso": "2024-12-28",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Herself training father",
+        "quantity": 9,
+        "unit_price": 271.32,
+        "line_total": 2441.88
+      },
+      {
+        "description": "Open investment notice",
+        "quantity": 10,
+        "unit_price": 496.17,
+        "line_total": 4961.7
+      },
+      {
+        "description": "Art whether between",
+        "quantity": 3,
+        "unit_price": 160.14,
+        "line_total": 480.42
+      },
+      {
+        "description": "Several personal enough",
+        "quantity": 3,
+        "unit_price": 121.03,
+        "line_total": 363.09
+      },
+      {
+        "description": "Ball dream necessary",
+        "quantity": 7,
+        "unit_price": 21.24,
+        "line_total": 148.68
+      },
+      {
+        "description": "Choose impact ready",
+        "quantity": 3,
+        "unit_price": 487.71,
+        "line_total": 1463.13
+      },
+      {
+        "description": "Like allow explain",
+        "quantity": 6,
+        "unit_price": 274.82,
+        "line_total": 1648.92
+      },
+      {
+        "description": "Executive teacher author",
+        "quantity": 11,
+        "unit_price": 486.72,
+        "line_total": 5353.92
+      }
+    ],
+    "subtotal": 16861.74,
+    "tax": 1348.94,
+    "issue": "missing_field",
+    "missing_field": "vendor",
+    "total": 18210.68,
+    "expected_total": 18210.68
+  },
+  "invoice_0038.pdf": {
+    "layout": "ledger",
+    "vendor": "Larson-Holloway",
+    "invoice_number": "INV-0038",
+    "date": "30.09.2024",
+    "date_iso": "2024-09-30",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Operation sound cup",
+        "quantity": 12,
+        "unit_price": 75.84,
+        "line_total": 910.08
+      },
+      {
+        "description": "Boy different chance",
+        "quantity": 7,
+        "unit_price": 30.37,
+        "line_total": 212.59
+      },
+      {
+        "description": "Enter central arrive",
+        "quantity": 8,
+        "unit_price": 150.77,
+        "line_total": 1206.16
+      }
+    ],
+    "subtotal": 2328.83,
+    "tax": 465.77,
+    "issue": null,
+    "total": 2794.6,
+    "expected_total": 2794.6
+  },
+  "invoice_0039.pdf": {
+    "layout": "letterhead",
+    "vendor": "Moon-White",
+    "invoice_number": "INV-0039",
+    "date": "2024-07-23",
+    "date_iso": "2024-07-23",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Tv keep light",
+        "quantity": 8,
+        "unit_price": 234.15,
+        "line_total": 1873.2
+      },
+      {
+        "description": "Fight i evening",
+        "quantity": 5,
+        "unit_price": 154.15,
+        "line_total": 770.75
+      },
+      {
+        "description": "Music just our",
+        "quantity": 4,
+        "unit_price": 20.5,
+        "line_total": 82.0
+      },
+      {
+        "description": "Threat same page",
+        "quantity": 11,
+        "unit_price": 131.56,
+        "line_total": 1447.16
+      },
+      {
+        "description": "Ago director purpose",
+        "quantity": 7,
+        "unit_price": 220.12,
+        "line_total": 1540.84
+      },
+      {
+        "description": "Team onto again",
+        "quantity": 5,
+        "unit_price": 50.49,
+        "line_total": 252.45
+      },
+      {
+        "description": "Share start office",
+        "quantity": 5,
+        "unit_price": 235.12,
+        "line_total": 1175.6
+      },
+      {
+        "description": "Several compare million",
+        "quantity": 11,
+        "unit_price": 338.84,
+        "line_total": 3727.24
+      }
+    ],
+    "subtotal": 10869.24,
+    "tax": 2065.16,
+    "issue": null,
+    "total": 12934.4,
+    "expected_total": 12934.4
+  },
+  "invoice_0040.pdf": {
+    "layout": "classic",
+    "vendor": "Booth, Murray and Brown",
+    "invoice_number": "INV-0040",
+    "date": "02/13/2025",
+    "date_iso": "2025-02-13",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "One play man",
+        "quantity": 9,
+        "unit_price": 222.02,
+        "line_total": 1998.18
+      },
+      {
+        "description": "Before girl four",
+        "quantity": 1,
+        "unit_price": 80.59,
+        "line_total": 80.59
+      },
+      {
+        "description": "Prove tax form",
+        "quantity": 5,
+        "unit_price": 122.02,
+        "line_total": 610.1
+      },
+      {
+        "description": "Really explain war",
+        "quantity": 10,
+        "unit_price": 178.97,
+        "line_total": 1789.7
+      },
+      {
+        "description": "Spend nearly lawyer",
+        "quantity": 1,
+        "unit_price": 76.04,
+        "line_total": 76.04
+      },
+      {
+        "description": "Fire follow wife",
+        "quantity": 10,
+        "unit_price": 289.79,
+        "line_total": 2897.9
+      },
+      {
+        "description": "Identify method write",
+        "quantity": 6,
+        "unit_price": 482.45,
+        "line_total": 2894.7
+      }
+    ],
+    "subtotal": 10347.21,
+    "tax": 827.78,
+    "issue": null,
+    "total": 11174.99,
+    "expected_total": 11174.99
+  },
+  "invoice_0041.pdf": {
+    "layout": "ledger",
+    "vendor": "Tran Inc",
+    "invoice_number": "INV-0041",
+    "date": "17.11.2024",
+    "date_iso": "2024-11-17",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Million performance material",
+        "quantity": 10,
+        "unit_price": 340.16,
+        "line_total": 3401.6
+      },
+      {
+        "description": "Kind appear environment",
+        "quantity": 2,
+        "unit_price": 257.44,
+        "line_total": 514.88
+      },
+      {
+        "description": "Capital explain thing",
+        "quantity": 10,
+        "unit_price": 129.57,
+        "line_total": 1295.7
+      },
+      {
+        "description": "Machine ahead picture",
+        "quantity": 5,
+        "unit_price": 34.08,
+        "line_total": 170.4
+      },
+      {
+        "description": "Son report financial",
+        "quantity": 12,
+        "unit_price": 290.77,
+        "line_total": 3489.24
+      }
+    ],
+    "subtotal": 8871.82,
+    "tax": 1774.36,
+    "issue": null,
+    "total": 10646.18,
+    "expected_total": 10646.18
+  },
+  "invoice_0042.pdf": {
+    "layout": "letterhead",
+    "vendor": "Hill Group",
+    "invoice_number": "INV-0042",
+    "date": "2024-01-02",
+    "date_iso": "2024-01-02",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Different success box",
+        "quantity": 9,
+        "unit_price": 455.13,
+        "line_total": 4096.17
+      },
+      {
+        "description": "Water positive child",
+        "quantity": 12,
+        "unit_price": 491.24,
+        "line_total": 5894.88
+      },
+      {
+        "description": "Usually factor relate",
+        "quantity": 12,
+        "unit_price": 444.5,
+        "line_total": 5334.0
+      },
+      {
+        "description": "Indeed lot line",
+        "quantity": 4,
+        "unit_price": 243.69,
+        "line_total": 974.76
+      },
+      {
+        "description": "Lead certain course",
+        "quantity": 7,
+        "unit_price": 50.85,
+        "line_total": 355.95
+      },
+      {
+        "description": "Out second carry",
+        "quantity": 11,
+        "unit_price": 221.39,
+        "line_total": 2435.29
+      }
+    ],
+    "subtotal": 19091.05,
+    "tax": 3627.3,
+    "issue": null,
+    "total": 22718.35,
+    "expected_total": 22718.35
+  },
+  "invoice_0043.pdf": {
+    "layout": "classic",
+    "vendor": "Bennett, Cantu and Kane",
+    "invoice_number": "INV-0043",
+    "date": "09/30/2025",
+    "date_iso": "2025-09-30",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Future skin environment",
+        "quantity": 11,
+        "unit_price": 86.67,
+        "line_total": 953.37
+      },
+      {
+        "description": "Able rise study",
+        "quantity": 12,
+        "unit_price": 201.81,
+        "line_total": 2421.72
+      },
+      {
+        "description": "Oil process tend",
+        "quantity": 9,
+        "unit_price": 207.69,
+        "line_total": 1869.21
+      },
+      {
+        "description": "Land machine forward",
+        "quantity": 11,
+        "unit_price": 272.64,
+        "line_total": 2999.04
+      }
+    ],
+    "subtotal": 8243.34,
+    "tax": 659.47,
+    "issue": null,
+    "total": 8902.81,
+    "expected_total": 8902.81
+  },
+  "invoice_0044.pdf": {
+    "layout": "ledger",
+    "vendor": "Rivera, Garcia and Kirk",
+    "invoice_number": "INV-0044",
+    "date": "30.11.2024",
+    "date_iso": "2024-11-30",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Wonder draw him",
+        "quantity": 12,
+        "unit_price": 198.76,
+        "line_total": 2385.12
+      },
+      {
+        "description": "Task improve fish",
+        "quantity": 9,
+        "unit_price": 88.41,
+        "line_total": 795.69
+      },
+      {
+        "description": "List tree high",
+        "quantity": 4,
+        "unit_price": 280.54,
+        "line_total": 1122.16
+      },
+      {
+        "description": "Write society present",
+        "quantity": 11,
+        "unit_price": 253.47,
+        "line_total": 2788.17
+      },
+      {
+        "description": "Charge who call",
+        "quantity": 11,
+        "unit_price": 495.29,
+        "line_total": 5448.19
+      }
+    ],
+    "subtotal": 12539.33,
+    "tax": 2507.87,
+    "issue": null,
+    "total": 15047.2,
+    "expected_total": 15047.2
+  },
+  "invoice_0045.pdf": {
+    "layout": "letterhead",
+    "vendor": "Brennan-Johnson",
+    "invoice_number": "INV-0045",
+    "date": "2024-06-27",
+    "date_iso": "2024-06-27",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Between treat address",
+        "quantity": 10,
+        "unit_price": 202.23,
+        "line_total": 2022.3
+      },
+      {
+        "description": "Century that wide",
+        "quantity": 7,
+        "unit_price": 364.09,
+        "line_total": 2548.63
+      },
+      {
+        "description": "Avoid sit enter",
+        "quantity": 1,
+        "unit_price": 204.14,
+        "line_total": 204.14
+      },
+      {
+        "description": "Perhaps however bag",
+        "quantity": 5,
+        "unit_price": 142.74,
+        "line_total": 713.7
+      },
+      {
+        "description": "Forget purpose move",
+        "quantity": 7,
+        "unit_price": 385.09,
+        "line_total": 2695.63
+      },
+      {
+        "description": "West phone thought",
+        "quantity": 10,
+        "unit_price": 434.06,
+        "line_total": 4340.6
+      }
+    ],
+    "subtotal": 12525.0,
+    "tax": 2379.75,
+    "issue": null,
+    "total": 14904.75,
+    "expected_total": 14904.75
+  },
+  "invoice_0046.pdf": {
+    "layout": "classic",
+    "vendor": "Jordan-Sanchez",
+    "invoice_number": "INV-0046",
+    "date": "11/25/2024",
+    "date_iso": "2024-11-25",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Attention piece tv",
+        "quantity": 8,
+        "unit_price": 294.77,
+        "line_total": 2358.16
+      },
+      {
+        "description": "Young section its",
+        "quantity": 11,
+        "unit_price": 145.05,
+        "line_total": 1595.55
+      },
+      {
+        "description": "Better plant their",
+        "quantity": 9,
+        "unit_price": 315.1,
+        "line_total": 2835.9
+      },
+      {
+        "description": "Kitchen really tough",
+        "quantity": 12,
+        "unit_price": 116.2,
+        "line_total": 1394.4
+      },
+      {
+        "description": "Animal someone fall",
+        "quantity": 11,
+        "unit_price": 60.57,
+        "line_total": 666.27
+      }
+    ],
+    "subtotal": 8850.28,
+    "tax": 708.02,
+    "issue": null,
+    "total": 9558.3,
+    "expected_total": 9558.3
+  },
+  "invoice_0047.pdf": {
+    "layout": "ledger",
+    "vendor": "Huerta-Evans",
+    "invoice_number": "INV-0047",
+    "date": "17.10.2024",
+    "date_iso": "2024-10-17",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Include radio conference",
+        "quantity": 11,
+        "unit_price": 419.8,
+        "line_total": 4617.8
+      },
+      {
+        "description": "Company participant him",
+        "quantity": 10,
+        "unit_price": 224.66,
+        "line_total": 2246.6
+      },
+      {
+        "description": "Raise marriage on",
+        "quantity": 2,
+        "unit_price": 497.26,
+        "line_total": 994.52
+      },
+      {
+        "description": "Discussion point least",
+        "quantity": 4,
+        "unit_price": 445.92,
+        "line_total": 1783.68
+      },
+      {
+        "description": "Project together let",
+        "quantity": 5,
+        "unit_price": 152.22,
+        "line_total": 761.1
+      },
+      {
+        "description": "Explain national available",
+        "quantity": 4,
+        "unit_price": 101.56,
+        "line_total": 406.24
+      }
+    ],
+    "subtotal": 10809.94,
+    "tax": 2161.99,
+    "issue": null,
+    "total": 12971.93,
+    "expected_total": 12971.93
+  },
+  "invoice_0048.pdf": {
+    "layout": "letterhead",
+    "vendor": "Young PLC",
+    "invoice_number": "INV-0048",
+    "date": "2024-01-26",
+    "date_iso": "2024-01-26",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "While real lead",
+        "quantity": 4,
+        "unit_price": 316.38,
+        "line_total": 1265.52
+      },
+      {
+        "description": "Few yourself table",
+        "quantity": 10,
+        "unit_price": 52.72,
+        "line_total": 527.2
+      }
+    ],
+    "subtotal": 1792.72,
+    "tax": 340.62,
+    "issue": null,
+    "total": 2133.34,
+    "expected_total": 2133.34
+  },
+  "invoice_0049.pdf": {
+    "layout": "classic",
+    "vendor": "Lawson LLC",
+    "invoice_number": "INV-0049",
+    "date": "04/11/2025",
+    "date_iso": "2025-04-11",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Grow fast recognize",
+        "quantity": 11,
+        "unit_price": 382.27,
+        "line_total": 4204.97
+      },
+      {
+        "description": "Against stop how",
+        "quantity": 4,
+        "unit_price": 475.77,
+        "line_total": 1903.08
+      },
+      {
+        "description": "Account ten sing",
+        "quantity": 12,
+        "unit_price": 256.64,
+        "line_total": 3079.68
+      },
+      {
+        "description": "Wind treat seat",
+        "quantity": 8,
+        "unit_price": 266.91,
+        "line_total": 2135.28
+      },
+      {
+        "description": "Strategy total simply",
+        "quantity": 4,
+        "unit_price": 101.71,
+        "line_total": 406.84
+      }
+    ],
+    "subtotal": 11729.85,
+    "tax": 938.39,
+    "issue": null,
+    "total": 12668.24,
+    "expected_total": 12668.24
+  },
+  "invoice_0050.pdf": {
+    "layout": "ledger",
+    "vendor": "Mcintyre, Rivas and Scott",
+    "invoice_number": "INV-0050",
+    "date": "02.11.2025",
+    "date_iso": "2025-11-02",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Despite couple economy",
+        "quantity": 1,
+        "unit_price": 497.15,
+        "line_total": 497.15
+      },
+      {
+        "description": "Sense should race",
+        "quantity": 2,
+        "unit_price": 283.62,
+        "line_total": 567.24
+      },
+      {
+        "description": "Carry best physical",
+        "quantity": 4,
+        "unit_price": 120.26,
+        "line_total": 481.04
+      },
+      {
+        "description": "Always small almost",
+        "quantity": 12,
+        "unit_price": 344.44,
+        "line_total": 4133.28
+      },
+      {
+        "description": "Half capital travel",
+        "quantity": 8,
+        "unit_price": 37.91,
+        "line_total": 303.28
+      },
+      {
+        "description": "Force indeed customer",
+        "quantity": 9,
+        "unit_price": 168.31,
+        "line_total": 1514.79
+      },
+      {
+        "description": "Skill theory hand",
+        "quantity": 2,
+        "unit_price": 304.14,
+        "line_total": 608.28
+      }
+    ],
+    "subtotal": 8105.06,
+    "tax": 1621.01,
+    "issue": null,
+    "total": 9726.07,
+    "expected_total": 9726.07
+  },
+  "invoice_0051.pdf": {
+    "layout": "letterhead",
+    "vendor": "Leonard Group",
+    "invoice_number": "INV-0051",
+    "date": "2024-05-16",
+    "date_iso": "2024-05-16",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Station loss southern",
+        "quantity": 8,
+        "unit_price": 442.5,
+        "line_total": 3540.0
+      },
+      {
+        "description": "Second full boy",
+        "quantity": 9,
+        "unit_price": 371.29,
+        "line_total": 3341.61
+      },
+      {
+        "description": "While cell whom",
+        "quantity": 10,
+        "unit_price": 212.94,
+        "line_total": 2129.4
+      },
+      {
+        "description": "Team right woman",
+        "quantity": 8,
+        "unit_price": 406.5,
+        "line_total": 3252.0
+      },
+      {
+        "description": "Whose source hand",
+        "quantity": 12,
+        "unit_price": 335.81,
+        "line_total": 4029.72
+      },
+      {
+        "description": "So add mr",
+        "quantity": 7,
+        "unit_price": 364.05,
+        "line_total": 2548.35
+      },
+      {
+        "description": "Lawyer pull public",
+        "quantity": 8,
+        "unit_price": 109.3,
+        "line_total": 874.4
+      },
+      {
+        "description": "Once state wait",
+        "quantity": 12,
+        "unit_price": 316.08,
+        "line_total": 3792.96
+      }
+    ],
+    "subtotal": 23508.44,
+    "tax": 4466.6,
+    "issue": null,
+    "total": 27975.04,
+    "expected_total": 27975.04
+  },
+  "invoice_0052.pdf": {
+    "layout": "classic",
+    "vendor": "Ferrell-Wilson",
+    "invoice_number": "INV-0052",
+    "date": "04/05/2025",
+    "date_iso": "2025-04-05",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Agent this no",
+        "quantity": 4,
+        "unit_price": 422.89,
+        "line_total": 1691.56
+      },
+      {
+        "description": "Trip determine as",
+        "quantity": 5,
+        "unit_price": 346.63,
+        "line_total": 1733.15
+      },
+      {
+        "description": "Statement travel few",
+        "quantity": 8,
+        "unit_price": 415.74,
+        "line_total": 3325.92
+      },
+      {
+        "description": "Impact cause watch",
+        "quantity": 4,
+        "unit_price": 184.96,
+        "line_total": 739.84
+      }
+    ],
+    "subtotal": 7490.47,
+    "tax": 599.24,
+    "issue": null,
+    "total": 8089.71,
+    "expected_total": 8089.71
+  },
+  "invoice_0053.pdf": {
+    "layout": "ledger",
+    "vendor": "Barnes, Newton and Moore",
+    "invoice_number": "INV-0053",
+    "date": "26.03.2025",
+    "date_iso": "2025-03-26",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Doctor mr home",
+        "quantity": 12,
+        "unit_price": 192.25,
+        "line_total": 2307.0
+      },
+      {
+        "description": "He we recent",
+        "quantity": 4,
+        "unit_price": 183.07,
+        "line_total": 732.28
+      }
+    ],
+    "subtotal": 3039.28,
+    "tax": 607.86,
+    "issue": null,
+    "total": 3647.14,
+    "expected_total": 3647.14
+  },
+  "invoice_0054.pdf": {
+    "layout": "letterhead",
+    "vendor": "Winters, Newman and Brown",
+    "invoice_number": "INV-0054",
+    "date": "2024-12-09",
+    "date_iso": "2024-12-09",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Increase between majority",
+        "quantity": 9,
+        "unit_price": 57.8,
+        "line_total": 520.2
+      },
+      {
+        "description": "Impact week allow",
+        "quantity": 3,
+        "unit_price": 103.84,
+        "line_total": 311.52
+      },
+      {
+        "description": "Have kitchen wear",
+        "quantity": 4,
+        "unit_price": 256.02,
+        "line_total": 1024.08
+      },
+      {
+        "description": "Talk between rate",
+        "quantity": 12,
+        "unit_price": 105.14,
+        "line_total": 1261.68
+      }
+    ],
+    "subtotal": 3117.48,
+    "tax": 592.32,
+    "issue": null,
+    "total": 3709.8,
+    "expected_total": 3709.8
+  },
+  "invoice_0055.pdf": {
+    "layout": "classic",
+    "vendor": "Sanchez-Martinez",
+    "invoice_number": "INV-0055",
+    "date": "12/24/2025",
+    "date_iso": "2025-12-24",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Every why we",
+        "quantity": 2,
+        "unit_price": 276.88,
+        "line_total": 553.76
+      },
+      {
+        "description": "Station begin deep",
+        "quantity": 7,
+        "unit_price": 221.84,
+        "line_total": 1552.88
+      },
+      {
+        "description": "Police wife anything",
+        "quantity": 9,
+        "unit_price": 310.34,
+        "line_total": 2793.06
+      }
+    ],
+    "subtotal": 4899.7,
+    "tax": 391.98,
+    "issue": null,
+    "total": 5291.68,
+    "expected_total": 5291.68
+  },
+  "invoice_0056.pdf": {
+    "layout": "ledger",
+    "vendor": "Schroeder-Kramer",
+    "invoice_number": "INV-0056",
+    "date": "01.03.2025",
+    "date_iso": "2025-03-01",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "North attention share",
+        "quantity": 4,
+        "unit_price": 280.34,
+        "line_total": 1121.36
+      },
+      {
+        "description": "Debate democratic thank",
+        "quantity": 7,
+        "unit_price": 387.78,
+        "line_total": 2714.46
+      }
+    ],
+    "subtotal": 3835.82,
+    "tax": 767.16,
+    "issue": "wrong_total",
+    "total": 4607.18,
+    "expected_total": 4602.98
+  },
+  "invoice_0057.pdf": {
+    "layout": "letterhead",
+    "vendor": "Fox-Reese",
+    "invoice_number": "INV-0057",
+    "date": "2025-08-12",
+    "date_iso": "2025-08-12",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Other everyone worker",
+        "quantity": 8,
+        "unit_price": 8.86,
+        "line_total": 70.88
+      },
+      {
+        "description": "Would music sometimes",
+        "quantity": 6,
+        "unit_price": 200.69,
+        "line_total": 1204.14
+      },
+      {
+        "description": "Body term capital",
+        "quantity": 7,
+        "unit_price": 279.6,
+        "line_total": 1957.2
+      },
+      {
+        "description": "Group small open",
+        "quantity": 9,
+        "unit_price": 494.89,
+        "line_total": 4454.01
+      },
+      {
+        "description": "Administration enter camera",
+        "quantity": 12,
+        "unit_price": 362.91,
+        "line_total": 4354.92
+      }
+    ],
+    "subtotal": 12041.15,
+    "tax": 2287.82,
+    "issue": null,
+    "total": 14328.97,
+    "expected_total": 14328.97
+  },
+  "invoice_0058.pdf": {
+    "layout": "classic",
+    "vendor": "Turner, Schneider and Johnson",
+    "invoice_number": "INV-0058",
+    "date": "09/09/2025",
+    "date_iso": "2025-09-09",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Live sing message",
+        "quantity": 8,
+        "unit_price": 148.8,
+        "line_total": 1190.4
+      },
+      {
+        "description": "Board mean war",
+        "quantity": 5,
+        "unit_price": 290.62,
+        "line_total": 1453.1
+      },
+      {
+        "description": "Analysis situation term",
+        "quantity": 8,
+        "unit_price": 24.02,
+        "line_total": 192.16
+      }
+    ],
+    "subtotal": 2835.66,
+    "tax": 226.85,
+    "issue": null,
+    "total": 3062.51,
+    "expected_total": 3062.51
+  },
+  "invoice_0059.pdf": {
+    "layout": "ledger",
+    "vendor": "Nguyen, Vang and Schmidt",
+    "invoice_number": "INV-0059",
+    "date": "02.02.2025",
+    "date_iso": "2025-02-02",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Your suggest international",
+        "quantity": 11,
+        "unit_price": 450.08,
+        "line_total": 4950.88
+      },
+      {
+        "description": "Blue republican kitchen",
+        "quantity": 7,
+        "unit_price": 479.59,
+        "line_total": 3357.13
+      },
+      {
+        "description": "Tonight focus chance",
+        "quantity": 3,
+        "unit_price": 311.3,
+        "line_total": 933.9
+      },
+      {
+        "description": "Call person one",
+        "quantity": 3,
+        "unit_price": 412.8,
+        "line_total": 1238.4
+      }
+    ],
+    "subtotal": 10480.31,
+    "tax": 2096.06,
+    "issue": null,
+    "total": 12576.37,
+    "expected_total": 12576.37
+  },
+  "invoice_0060.pdf": {
+    "layout": "letterhead",
+    "vendor": "Le, Lewis and Hayes",
+    "invoice_number": "INV-0060",
+    "date": "2025-06-30",
+    "date_iso": "2025-06-30",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Law painting between",
+        "quantity": 7,
+        "unit_price": 392.9,
+        "line_total": 2750.3
+      },
+      {
+        "description": "Reduce table prepare",
+        "quantity": 10,
+        "unit_price": 439.5,
+        "line_total": 4395.0
+      }
+    ],
+    "subtotal": 7145.3,
+    "tax": 1357.61,
+    "issue": null,
+    "total": 8502.91,
+    "expected_total": 8502.91
+  },
+  "invoice_0061.pdf": {
+    "layout": "classic",
+    "vendor": "Scott, Mckay and Mcdaniel",
+    "invoice_number": "INV-0061",
+    "date": "01/28/2024",
+    "date_iso": "2024-01-28",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Direction fund law",
+        "quantity": 11,
+        "unit_price": 285.89,
+        "line_total": 3144.79
+      },
+      {
+        "description": "Indeed believe interview",
+        "quantity": 3,
+        "unit_price": 307.57,
+        "line_total": 922.71
+      }
+    ],
+    "subtotal": 4067.5,
+    "tax": 325.4,
+    "issue": null,
+    "total": 4392.9,
+    "expected_total": 4392.9
+  },
+  "invoice_0062.pdf": {
+    "layout": "ledger",
+    "vendor": "Hawkins PLC",
+    "invoice_number": "INV-0062",
+    "date": "05.07.2024",
+    "date_iso": "2024-07-05",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Listen before be",
+        "quantity": 5,
+        "unit_price": 253.44,
+        "line_total": 1267.2
+      },
+      {
+        "description": "It season head",
+        "quantity": 6,
+        "unit_price": 143.71,
+        "line_total": 862.26
+      }
+    ],
+    "subtotal": 2129.46,
+    "tax": 425.89,
+    "issue": null,
+    "total": 2555.35,
+    "expected_total": 2555.35
+  },
+  "invoice_0063.pdf": {
+    "layout": "letterhead",
+    "vendor": "Lewis, Douglas and Walker",
+    "invoice_number": "INV-0063",
+    "date": "2025-04-10",
+    "date_iso": "2025-04-10",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "What no prove",
+        "quantity": 6,
+        "unit_price": 253.46,
+        "line_total": 1520.76
+      },
+      {
+        "description": "Improve them wait",
+        "quantity": 5,
+        "unit_price": 497.83,
+        "line_total": 2489.15
+      },
+      {
+        "description": "Institution trouble anything",
+        "quantity": 7,
+        "unit_price": 170.32,
+        "line_total": 1192.24
+      },
+      {
+        "description": "Explain fine billion",
+        "quantity": 2,
+        "unit_price": 313.22,
+        "line_total": 626.44
+      }
+    ],
+    "subtotal": 5828.59,
+    "tax": 1107.43,
+    "issue": null,
+    "total": 6936.02,
+    "expected_total": 6936.02
+  },
+  "invoice_0064.pdf": {
+    "layout": "classic",
+    "vendor": "Sandoval, Jones and Figueroa",
+    "invoice_number": "INV-0064",
+    "date": "01/20/2024",
+    "date_iso": "2024-01-20",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Board suddenly happen",
+        "quantity": 9,
+        "unit_price": 39.13,
+        "line_total": 352.17
+      },
+      {
+        "description": "Several off southern",
+        "quantity": 6,
+        "unit_price": 151.94,
+        "line_total": 911.64
+      },
+      {
+        "description": "Suddenly window stand",
+        "quantity": 11,
+        "unit_price": 49.96,
+        "line_total": 549.56
+      },
+      {
+        "description": "Party poor ago",
+        "quantity": 11,
+        "unit_price": 31.38,
+        "line_total": 345.18
+      },
+      {
+        "description": "Upon stop environment",
+        "quantity": 1,
+        "unit_price": 167.05,
+        "line_total": 167.05
+      },
+      {
+        "description": "Congress reflect finally",
+        "quantity": 4,
+        "unit_price": 18.35,
+        "line_total": 73.4
+      },
+      {
+        "description": "Fund accept thank",
+        "quantity": 10,
+        "unit_price": 104.86,
+        "line_total": 1048.6
+      }
+    ],
+    "subtotal": 3447.6,
+    "tax": 275.81,
+    "issue": null,
+    "total": 3723.41,
+    "expected_total": 3723.41
+  },
+  "invoice_0065.pdf": {
+    "layout": "ledger",
+    "vendor": "Miller, Williams and Moore",
+    "invoice_number": "INV-0065",
+    "date": "01.09.2024",
+    "date_iso": "2024-09-01",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Will begin most",
+        "quantity": 8,
+        "unit_price": 443.73,
+        "line_total": 3549.84
+      },
+      {
+        "description": "Heavy law church",
+        "quantity": 2,
+        "unit_price": 374.6,
+        "line_total": 749.2
+      },
+      {
+        "description": "Find food walk",
+        "quantity": 4,
+        "unit_price": 309.76,
+        "line_total": 1239.04
+      }
+    ],
+    "subtotal": 5538.08,
+    "tax": 1107.62,
+    "issue": null,
+    "total": 6645.7,
+    "expected_total": 6645.7
+  },
+  "invoice_0066.pdf": {
+    "layout": "letterhead",
+    "vendor": "Rose-Parker",
+    "invoice_number": "INV-0066",
+    "date": "2025-12-17",
+    "date_iso": "2025-12-17",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Pay purpose evening",
+        "quantity": 6,
+        "unit_price": 114.96,
+        "line_total": 689.76
+      },
+      {
+        "description": "Product magazine kind",
+        "quantity": 10,
+        "unit_price": 402.96,
+        "line_total": 4029.6
+      },
+      {
+        "description": "Event sense box",
+        "quantity": 12,
+        "unit_price": 475.78,
+        "line_total": 5709.36
+      },
+      {
+        "description": "Involve exist question",
+        "quantity": 2,
+        "unit_price": 112.32,
+        "line_total": 224.64
+      }
+    ],
+    "subtotal": 10653.36,
+    "tax": 2024.14,
+    "issue": "wrong_total",
+    "total": 12729.46,
+    "expected_total": 12677.5
+  },
+  "invoice_0067.pdf": {
+    "layout": "classic",
+    "vendor": "Williams, Smith and Morse",
+    "invoice_number": "INV-0067",
+    "date": "04/20/2024",
+    "date_iso": "2024-04-20",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Determine worker area",
+        "quantity": 1,
+        "unit_price": 209.44,
+        "line_total": 209.44
+      },
+      {
+        "description": "Daughter war should",
+        "quantity": 10,
+        "unit_price": 448.9,
+        "line_total": 4489.0
+      },
+      {
+        "description": "Share face build",
+        "quantity": 7,
+        "unit_price": 264.95,
+        "line_total": 1854.65
+      },
+      {
+        "description": "Market issue can",
+        "quantity": 12,
+        "unit_price": 134.97,
+        "line_total": 1619.64
+      },
+      {
+        "description": "Mouth discover next",
+        "quantity": 2,
+        "unit_price": 393.03,
+        "line_total": 786.06
+      },
+      {
+        "description": "Property government however",
+        "quantity": 12,
+        "unit_price": 416.06,
+        "line_total": 4992.72
+      }
+    ],
+    "subtotal": 13951.51,
+    "tax": 1116.12,
+    "issue": null,
+    "total": 15067.63,
+    "expected_total": 15067.63
+  },
+  "invoice_0068.pdf": {
+    "layout": "ledger",
+    "vendor": "Burch and Sons",
+    "invoice_number": "INV-0068",
+    "date": "05.09.2024",
+    "date_iso": "2024-09-05",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Television office of",
+        "quantity": 12,
+        "unit_price": 202.64,
+        "line_total": 2431.68
+      },
+      {
+        "description": "Remember individual boy",
+        "quantity": 11,
+        "unit_price": 398.48,
+        "line_total": 4383.28
+      }
+    ],
+    "subtotal": 6814.96,
+    "tax": 1362.99,
+    "issue": null,
+    "total": 8177.95,
+    "expected_total": 8177.95
+  },
+  "invoice_0069.pdf": {
+    "layout": "letterhead",
+    "vendor": "Thompson and Sons",
+    "invoice_number": "INV-0069",
+    "date": "2024-05-03",
+    "date_iso": "2024-05-03",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Soon peace story",
+        "quantity": 10,
+        "unit_price": 31.91,
+        "line_total": 319.1
+      },
+      {
+        "description": "Turn because such",
+        "quantity": 6,
+        "unit_price": 354.13,
+        "line_total": 2124.78
+      },
+      {
+        "description": "During open model",
+        "quantity": 7,
+        "unit_price": 438.53,
+        "line_total": 3069.71
+      },
+      {
+        "description": "How financial fund",
+        "quantity": 6,
+        "unit_price": 50.19,
+        "line_total": 301.14
+      },
+      {
+        "description": "Four collection member",
+        "quantity": 9,
+        "unit_price": 429.37,
+        "line_total": 3864.33
+      },
+      {
+        "description": "Box member town",
+        "quantity": 6,
+        "unit_price": 13.29,
+        "line_total": 79.74
+      },
+      {
+        "description": "Glass road standard",
+        "quantity": 7,
+        "unit_price": 326.25,
+        "line_total": 2283.75
+      },
+      {
+        "description": "Spring door chair",
+        "quantity": 2,
+        "unit_price": 289.11,
+        "line_total": 578.22
+      }
+    ],
+    "subtotal": 12620.77,
+    "tax": 2397.95,
+    "issue": null,
+    "total": 15018.72,
+    "expected_total": 15018.72
+  },
+  "invoice_0070.pdf": {
+    "layout": "classic",
+    "vendor": "Murray-Johnson",
+    "invoice_number": "INV-0070",
+    "date": "01/05/2025",
+    "date_iso": "2025-01-05",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Set pretty concern",
+        "quantity": 8,
+        "unit_price": 468.54,
+        "line_total": 3748.32
+      },
+      {
+        "description": "Significant management senior",
+        "quantity": 3,
+        "unit_price": 290.4,
+        "line_total": 871.2
+      },
+      {
+        "description": "Service large under",
+        "quantity": 3,
+        "unit_price": 485.9,
+        "line_total": 1457.7
+      },
+      {
+        "description": "North play person",
+        "quantity": 9,
+        "unit_price": 431.28,
+        "line_total": 3881.52
+      },
+      {
+        "description": "Ten physical character",
+        "quantity": 5,
+        "unit_price": 408.64,
+        "line_total": 2043.2
+      },
+      {
+        "description": "Attention kind field",
+        "quantity": 9,
+        "unit_price": 321.86,
+        "line_total": 2896.74
+      },
+      {
+        "description": "Ever argue medical",
+        "quantity": 8,
+        "unit_price": 290.45,
+        "line_total": 2323.6
+      }
+    ],
+    "subtotal": 17222.28,
+    "tax": 1377.78,
+    "issue": null,
+    "total": 18600.06,
+    "expected_total": 18600.06
+  },
+  "invoice_0071.pdf": {
+    "layout": "ledger",
+    "vendor": "Pearson, Morris and Alvarez",
+    "invoice_number": "INV-0071",
+    "date": "29.08.2025",
+    "date_iso": "2025-08-29",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Hard expert popular",
+        "quantity": 6,
+        "unit_price": 165.88,
+        "line_total": 995.28
+      },
+      {
+        "description": "Within bed order",
+        "quantity": 2,
+        "unit_price": 187.79,
+        "line_total": 375.58
+      },
+      {
+        "description": "His oil west",
+        "quantity": 8,
+        "unit_price": 164.81,
+        "line_total": 1318.48
+      },
+      {
+        "description": "School american training",
+        "quantity": 8,
+        "unit_price": 378.45,
+        "line_total": 3027.6
+      }
+    ],
+    "subtotal": 5716.94,
+    "tax": 1143.39,
+    "issue": "wrong_total",
+    "total": 6923.42,
+    "expected_total": 6860.33
+  },
+  "invoice_0072.pdf": {
+    "layout": "letterhead",
+    "vendor": "Lucas, Williams and Zimmerman",
+    "invoice_number": "INV-0072",
+    "date": "2024-12-10",
+    "date_iso": "2024-12-10",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Character artist billion",
+        "quantity": 8,
+        "unit_price": 218.0,
+        "line_total": 1744.0
+      },
+      {
+        "description": "Tonight gas research",
+        "quantity": 3,
+        "unit_price": 324.52,
+        "line_total": 973.56
+      }
+    ],
+    "subtotal": 2717.56,
+    "tax": 516.34,
+    "issue": null,
+    "total": 3233.9,
+    "expected_total": 3233.9
+  },
+  "invoice_0073.pdf": {
+    "layout": "ledger",
+    "vendor": "Jones-Beck",
+    "invoice_number": "INV-0020",
+    "date": "28.12.2024",
+    "date_iso": "2024-12-28",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Generation skill job",
+        "quantity": 7,
+        "unit_price": 311.06,
+        "line_total": 2177.42
+      },
+      {
+        "description": "Worker break tonight",
+        "quantity": 12,
+        "unit_price": 40.5,
+        "line_total": 486.0
+      },
+      {
+        "description": "Couple and job",
+        "quantity": 11,
+        "unit_price": 433.24,
+        "line_total": 4765.64
+      },
+      {
+        "description": "Mind southern rather",
+        "quantity": 11,
+        "unit_price": 69.49,
+        "line_total": 764.39
+      },
+      {
+        "description": "Vote say culture",
+        "quantity": 1,
+        "unit_price": 268.86,
+        "line_total": 268.86
+      }
+    ],
+    "subtotal": 8462.31,
+    "tax": 1692.46,
+    "issue": "duplicate",
+    "total": 10154.77,
+    "expected_total": 10154.77,
+    "duplicate_of": "invoice_0020.pdf"
+  },
+  "invoice_0074.pdf": {
+    "layout": "ledger",
+    "vendor": "Myers, Larson and Hurley",
+    "invoice_number": "INV-0074",
+    "date": "29.12.2024",
+    "date_iso": "2024-12-29",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Yard model particular",
+        "quantity": 5,
+        "unit_price": 228.04,
+        "line_total": 1140.2
+      },
+      {
+        "description": "Hair truth hold",
+        "quantity": 5,
+        "unit_price": 395.69,
+        "line_total": 1978.45
+      },
+      {
+        "description": "Simple quickly appear",
+        "quantity": 12,
+        "unit_price": 186.05,
+        "line_total": 2232.6
+      },
+      {
+        "description": "Piece free form",
+        "quantity": 9,
+        "unit_price": 11.65,
+        "line_total": 104.85
+      },
+      {
+        "description": "Newspaper hit edge",
+        "quantity": 9,
+        "unit_price": 130.21,
+        "line_total": 1171.89
+      },
+      {
+        "description": "Surface who owner",
+        "quantity": 2,
+        "unit_price": 163.17,
+        "line_total": 326.34
+      },
+      {
+        "description": "Character bank professional",
+        "quantity": 12,
+        "unit_price": 271.35,
+        "line_total": 3256.2
+      },
+      {
+        "description": "True financial prevent",
+        "quantity": 8,
+        "unit_price": 368.84,
+        "line_total": 2950.72
+      }
+    ],
+    "subtotal": 13161.25,
+    "tax": 2632.25,
+    "issue": null,
+    "total": 15793.5,
+    "expected_total": 15793.5
+  },
+  "invoice_0075.pdf": {
+    "layout": "letterhead",
+    "vendor": "Romero PLC",
+    "invoice_number": "INV-0075",
+    "date": "2024-09-03",
+    "date_iso": "2024-09-03",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Finally heavy social",
+        "quantity": 8,
+        "unit_price": 428.29,
+        "line_total": 3426.32
+      },
+      {
+        "description": "Spend prove stock",
+        "quantity": 12,
+        "unit_price": 326.66,
+        "line_total": 3919.92
+      },
+      {
+        "description": "School rate money",
+        "quantity": 8,
+        "unit_price": 16.3,
+        "line_total": 130.4
+      },
+      {
+        "description": "Position interest gun",
+        "quantity": 2,
+        "unit_price": 197.83,
+        "line_total": 395.66
+      },
+      {
+        "description": "Guy congress degree",
+        "quantity": 4,
+        "unit_price": 270.02,
+        "line_total": 1080.08
+      },
+      {
+        "description": "Way main difficult",
+        "quantity": 12,
+        "unit_price": 164.45,
+        "line_total": 1973.4
+      },
+      {
+        "description": "Case baby such",
+        "quantity": 5,
+        "unit_price": 440.13,
+        "line_total": 2200.65
+      }
+    ],
+    "subtotal": 13126.43,
+    "tax": 2494.02,
+    "issue": null,
+    "total": 15620.45,
+    "expected_total": 15620.45
+  },
+  "invoice_0076.pdf": {
+    "layout": "classic",
+    "vendor": "Williams-Diaz",
+    "invoice_number": "INV-0076",
+    "date": "08/18/2025",
+    "date_iso": "2025-08-18",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Strong this also",
+        "quantity": 8,
+        "unit_price": 367.72,
+        "line_total": 2941.76
+      },
+      {
+        "description": "From short capital",
+        "quantity": 9,
+        "unit_price": 230.28,
+        "line_total": 2072.52
+      },
+      {
+        "description": "Heavy class story",
+        "quantity": 7,
+        "unit_price": 493.85,
+        "line_total": 3456.95
+      },
+      {
+        "description": "Side speak close",
+        "quantity": 9,
+        "unit_price": 221.78,
+        "line_total": 1996.02
+      }
+    ],
+    "subtotal": 10467.25,
+    "tax": 837.38,
+    "issue": null,
+    "total": 11304.63,
+    "expected_total": 11304.63
+  },
+  "invoice_0077.pdf": {
+    "layout": "ledger",
+    "vendor": "Williams-Castillo",
+    "invoice_number": "INV-0077",
+    "date": "26.12.2024",
+    "date_iso": "2024-12-26",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Rest wide particular",
+        "quantity": 8,
+        "unit_price": 182.54,
+        "line_total": 1460.32
+      },
+      {
+        "description": "Sell six doctor",
+        "quantity": 5,
+        "unit_price": 169.75,
+        "line_total": 848.75
+      },
+      {
+        "description": "Dream whole six",
+        "quantity": 4,
+        "unit_price": 84.07,
+        "line_total": 336.28
+      },
+      {
+        "description": "Tough create question",
+        "quantity": 12,
+        "unit_price": 131.21,
+        "line_total": 1574.52
+      },
+      {
+        "description": "Now key show",
+        "quantity": 6,
+        "unit_price": 83.35,
+        "line_total": 500.1
+      },
+      {
+        "description": "Sing me industry",
+        "quantity": 12,
+        "unit_price": 356.18,
+        "line_total": 4274.16
+      },
+      {
+        "description": "Class current painting",
+        "quantity": 12,
+        "unit_price": 126.33,
+        "line_total": 1515.96
+      }
+    ],
+    "subtotal": 10510.09,
+    "tax": 2102.02,
+    "issue": "wrong_total",
+    "total": 12644.49,
+    "expected_total": 12612.11
+  },
+  "invoice_0078.pdf": {
+    "layout": "letterhead",
+    "vendor": "Galvan-Combs",
+    "invoice_number": "INV-0078",
+    "date": "2024-08-09",
+    "date_iso": "2024-08-09",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "He various represent",
+        "quantity": 8,
+        "unit_price": 186.2,
+        "line_total": 1489.6
+      },
+      {
+        "description": "Middle by base",
+        "quantity": 12,
+        "unit_price": 391.39,
+        "line_total": 4696.68
+      },
+      {
+        "description": "Civil last message",
+        "quantity": 9,
+        "unit_price": 396.11,
+        "line_total": 3564.99
+      },
+      {
+        "description": "Store begin treat",
+        "quantity": 5,
+        "unit_price": 70.88,
+        "line_total": 354.4
+      },
+      {
+        "description": "Stage this us",
+        "quantity": 4,
+        "unit_price": 199.14,
+        "line_total": 796.56
+      },
+      {
+        "description": "Increase how hear",
+        "quantity": 4,
+        "unit_price": 241.5,
+        "line_total": 966.0
+      },
+      {
+        "description": "History bank different",
+        "quantity": 3,
+        "unit_price": 203.09,
+        "line_total": 609.27
+      }
+    ],
+    "subtotal": 12477.5,
+    "tax": 2370.73,
+    "issue": null,
+    "total": 14848.23,
+    "expected_total": 14848.23
+  },
+  "invoice_0079.pdf": {
+    "layout": "classic",
+    "vendor": "Davis and Sons",
+    "invoice_number": "INV-0001",
+    "date": "03/05/2025",
+    "date_iso": "2025-03-05",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Police agent every",
+        "quantity": 8,
+        "unit_price": 391.18,
+        "line_total": 3129.44
+      },
+      {
+        "description": "Development say quality",
+        "quantity": 5,
+        "unit_price": 9.25,
+        "line_total": 46.25
+      },
+      {
+        "description": "Throughout beautiful instead",
+        "quantity": 3,
+        "unit_price": 462.53,
+        "line_total": 1387.59
+      }
+    ],
+    "subtotal": 4563.28,
+    "tax": 365.06,
+    "issue": "duplicate",
+    "total": 4928.34,
+    "expected_total": 4928.34,
+    "duplicate_of": "invoice_0001.pdf"
+  },
+  "invoice_0080.pdf": {
+    "layout": "ledger",
+    "vendor": "Martinez-Allen",
+    "invoice_number": "INV-0080",
+    "date": "26.12.2025",
+    "date_iso": "2025-12-26",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Practice social case",
+        "quantity": 3,
+        "unit_price": 184.77,
+        "line_total": 554.31
+      },
+      {
+        "description": "Expert stop receive",
+        "quantity": 1,
+        "unit_price": 40.73,
+        "line_total": 40.73
+      },
+      {
+        "description": "Catch relationship large",
+        "quantity": 9,
+        "unit_price": 196.45,
+        "line_total": 1768.05
+      },
+      {
+        "description": "Accept bad eight",
+        "quantity": 12,
+        "unit_price": 87.75,
+        "line_total": 1053.0
+      },
+      {
+        "description": "Strong nature road",
+        "quantity": 11,
+        "unit_price": 498.34,
+        "line_total": 5481.74
+      },
+      {
+        "description": "Month book explain",
+        "quantity": 8,
+        "unit_price": 72.23,
+        "line_total": 577.84
+      }
+    ],
+    "subtotal": 9475.67,
+    "tax": 1895.13,
+    "issue": null,
+    "total": 11370.8,
+    "expected_total": 11370.8
+  },
+  "invoice_0081.pdf": {
+    "layout": "letterhead",
+    "vendor": "Romero, Mcneil and Spencer",
+    "invoice_number": "INV-0081",
+    "date": "2024-01-13",
+    "date_iso": "2024-01-13",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Police performance artist",
+        "quantity": 5,
+        "unit_price": 312.62,
+        "line_total": 1563.1
+      },
+      {
+        "description": "Student matter movie",
+        "quantity": 8,
+        "unit_price": 293.66,
+        "line_total": 2349.28
+      },
+      {
+        "description": "Place offer responsibility",
+        "quantity": 6,
+        "unit_price": 125.82,
+        "line_total": 754.92
+      },
+      {
+        "description": "Fact ability good",
+        "quantity": 1,
+        "unit_price": 170.46,
+        "line_total": 170.46
+      },
+      {
+        "description": "Number cost property",
+        "quantity": 8,
+        "unit_price": 79.76,
+        "line_total": 638.08
+      },
+      {
+        "description": "Model guess well",
+        "quantity": 2,
+        "unit_price": 267.6,
+        "line_total": 535.2
+      }
+    ],
+    "subtotal": 6011.04,
+    "tax": 1142.1,
+    "issue": null,
+    "total": 7153.14,
+    "expected_total": 7153.14
+  },
+  "invoice_0082.pdf": {
+    "layout": "classic",
+    "vendor": "Cooper Ltd",
+    "invoice_number": "INV-0082",
+    "date": "05/18/2025",
+    "date_iso": "2025-05-18",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Hospital like player",
+        "quantity": 10,
+        "unit_price": 417.51,
+        "line_total": 4175.1
+      },
+      {
+        "description": "Wonder effect administration",
+        "quantity": 11,
+        "unit_price": 40.13,
+        "line_total": 441.43
+      }
+    ],
+    "subtotal": 4616.53,
+    "tax": 369.32,
+    "issue": null,
+    "total": 4985.85,
+    "expected_total": 4985.85
+  },
+  "invoice_0083.pdf": {
+    "layout": "ledger",
+    "vendor": "Marshall, Dominguez and Welch",
+    "invoice_number": null,
+    "date": "04.06.2024",
+    "date_iso": "2024-06-04",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Price billion old",
+        "quantity": 10,
+        "unit_price": 204.12,
+        "line_total": 2041.2
+      },
+      {
+        "description": "Series card good",
+        "quantity": 2,
+        "unit_price": 167.65,
+        "line_total": 335.3
+      },
+      {
+        "description": "Full poor store",
+        "quantity": 2,
+        "unit_price": 370.73,
+        "line_total": 741.46
+      }
+    ],
+    "subtotal": 3117.96,
+    "tax": 623.59,
+    "issue": "missing_field",
+    "missing_field": "invoice_number",
+    "total": 3741.55,
+    "expected_total": 3741.55
+  },
+  "invoice_0084.pdf": {
+    "layout": "letterhead",
+    "vendor": "Nelson-Lloyd",
+    "invoice_number": "INV-0084",
+    "date": "2025-09-12",
+    "date_iso": "2025-09-12",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Specific as simply",
+        "quantity": 10,
+        "unit_price": 152.9,
+        "line_total": 1529.0
+      },
+      {
+        "description": "Leader fall analysis",
+        "quantity": 9,
+        "unit_price": 254.28,
+        "line_total": 2288.52
+      },
+      {
+        "description": "Current among value",
+        "quantity": 8,
+        "unit_price": 295.14,
+        "line_total": 2361.12
+      },
+      {
+        "description": "Middle writer myself",
+        "quantity": 5,
+        "unit_price": 390.69,
+        "line_total": 1953.45
+      },
+      {
+        "description": "Education send course",
+        "quantity": 7,
+        "unit_price": 205.13,
+        "line_total": 1435.91
+      },
+      {
+        "description": "Ground sit tend",
+        "quantity": 10,
+        "unit_price": 411.99,
+        "line_total": 4119.9
+      }
+    ],
+    "subtotal": 13687.9,
+    "tax": 2600.7,
+    "issue": null,
+    "total": 16288.6,
+    "expected_total": 16288.6
+  },
+  "invoice_0085.pdf": {
+    "layout": "classic",
+    "vendor": "White-Ford",
+    "invoice_number": "INV-0010",
+    "date": "06/05/2024",
+    "date_iso": "2024-06-05",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Car very number",
+        "quantity": 3,
+        "unit_price": 450.96,
+        "line_total": 1352.88
+      },
+      {
+        "description": "Line six space",
+        "quantity": 7,
+        "unit_price": 395.86,
+        "line_total": 2771.02
+      },
+      {
+        "description": "Couple best issue",
+        "quantity": 2,
+        "unit_price": 257.16,
+        "line_total": 514.32
+      },
+      {
+        "description": "Interest level rock",
+        "quantity": 7,
+        "unit_price": 395.52,
+        "line_total": 2768.64
+      },
+      {
+        "description": "Pull worker better",
+        "quantity": 8,
+        "unit_price": 351.76,
+        "line_total": 2814.08
+      },
+      {
+        "description": "I fund technology",
+        "quantity": 5,
+        "unit_price": 367.56,
+        "line_total": 1837.8
+      },
+      {
+        "description": "Eat couple large",
+        "quantity": 1,
+        "unit_price": 450.83,
+        "line_total": 450.83
+      }
+    ],
+    "subtotal": 12509.57,
+    "tax": 1000.77,
+    "issue": "duplicate",
+    "total": 13510.34,
+    "expected_total": 13510.34,
+    "duplicate_of": "invoice_0010.pdf"
+  },
+  "invoice_0086.pdf": {
+    "layout": "ledger",
+    "vendor": "Norris LLC",
+    "invoice_number": "INV-0086",
+    "date": "16.09.2025",
+    "date_iso": "2025-09-16",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Join hundred keep",
+        "quantity": 2,
+        "unit_price": 141.17,
+        "line_total": 282.34
+      },
+      {
+        "description": "What fund cost",
+        "quantity": 11,
+        "unit_price": 143.29,
+        "line_total": 1576.19
+      },
+      {
+        "description": "Reality happen something",
+        "quantity": 5,
+        "unit_price": 437.81,
+        "line_total": 2189.05
+      },
+      {
+        "description": "Entire bar interesting",
+        "quantity": 2,
+        "unit_price": 107.92,
+        "line_total": 215.84
+      },
+      {
+        "description": "Issue yet congress",
+        "quantity": 4,
+        "unit_price": 118.91,
+        "line_total": 475.64
+      },
+      {
+        "description": "Family bill foreign",
+        "quantity": 9,
+        "unit_price": 54.19,
+        "line_total": 487.71
+      },
+      {
+        "description": "Fast knowledge response",
+        "quantity": 3,
+        "unit_price": 6.75,
+        "line_total": 20.25
+      }
+    ],
+    "subtotal": 5247.02,
+    "tax": 1049.4,
+    "issue": null,
+    "total": 6296.42,
+    "expected_total": 6296.42
+  },
+  "invoice_0087.pdf": {
+    "layout": "letterhead",
+    "vendor": "Harrington, Johnson and Jones",
+    "invoice_number": "INV-0087",
+    "date": "2025-02-22",
+    "date_iso": "2025-02-22",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Language risk treatment",
+        "quantity": 12,
+        "unit_price": 394.16,
+        "line_total": 4729.92
+      },
+      {
+        "description": "Past itself police",
+        "quantity": 8,
+        "unit_price": 195.87,
+        "line_total": 1566.96
+      },
+      {
+        "description": "Social arm provide",
+        "quantity": 1,
+        "unit_price": 156.7,
+        "line_total": 156.7
+      },
+      {
+        "description": "Image message seek",
+        "quantity": 5,
+        "unit_price": 468.31,
+        "line_total": 2341.55
+      },
+      {
+        "description": "Civil all support",
+        "quantity": 5,
+        "unit_price": 465.7,
+        "line_total": 2328.5
+      }
+    ],
+    "subtotal": 11123.63,
+    "tax": 2113.49,
+    "issue": null,
+    "total": 13237.12,
+    "expected_total": 13237.12
+  },
+  "invoice_0088.pdf": {
+    "layout": "classic",
+    "vendor": "Watson-Hines",
+    "invoice_number": "INV-0088",
+    "date": null,
+    "date_iso": null,
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Sing hand him",
+        "quantity": 11,
+        "unit_price": 157.97,
+        "line_total": 1737.67
+      },
+      {
+        "description": "Note painting quickly",
+        "quantity": 5,
+        "unit_price": 414.63,
+        "line_total": 2073.15
+      }
+    ],
+    "subtotal": 3810.82,
+    "tax": 304.87,
+    "issue": "missing_field",
+    "missing_field": "date",
+    "total": 4115.69,
+    "expected_total": 4115.69
+  },
+  "invoice_0089.pdf": {
+    "layout": "ledger",
+    "vendor": "Contreras-Mckinney",
+    "invoice_number": "INV-0089",
+    "date": "08.11.2025",
+    "date_iso": "2025-11-08",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Off morning huge",
+        "quantity": 4,
+        "unit_price": 283.61,
+        "line_total": 1134.44
+      },
+      {
+        "description": "Power economic box",
+        "quantity": 2,
+        "unit_price": 361.88,
+        "line_total": 723.76
+      },
+      {
+        "description": "Save material hit",
+        "quantity": 4,
+        "unit_price": 429.43,
+        "line_total": 1717.72
+      },
+      {
+        "description": "No energy employee",
+        "quantity": 3,
+        "unit_price": 179.08,
+        "line_total": 537.24
+      },
+      {
+        "description": "Land you experience",
+        "quantity": 3,
+        "unit_price": 51.79,
+        "line_total": 155.37
+      },
+      {
+        "description": "Trouble make but",
+        "quantity": 1,
+        "unit_price": 113.73,
+        "line_total": 113.73
+      },
+      {
+        "description": "Table later together",
+        "quantity": 5,
+        "unit_price": 394.96,
+        "line_total": 1974.8
+      },
+      {
+        "description": "Knowledge because radio",
+        "quantity": 12,
+        "unit_price": 378.03,
+        "line_total": 4536.36
+      }
+    ],
+    "subtotal": 10893.42,
+    "tax": 2178.68,
+    "issue": "wrong_total",
+    "total": 13120.38,
+    "expected_total": 13072.1
+  },
+  "invoice_0090.pdf": {
+    "layout": "letterhead",
+    "vendor": "Lucas, Williams and Zimmerman",
+    "invoice_number": "INV-0072",
+    "date": "2024-12-10",
+    "date_iso": "2024-12-10",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Character artist billion",
+        "quantity": 8,
+        "unit_price": 218.0,
+        "line_total": 1744.0
+      },
+      {
+        "description": "Tonight gas research",
+        "quantity": 3,
+        "unit_price": 324.52,
+        "line_total": 973.56
+      }
+    ],
+    "subtotal": 2717.56,
+    "tax": 516.34,
+    "issue": "duplicate",
+    "total": 3233.9,
+    "expected_total": 3233.9,
+    "duplicate_of": "invoice_0072.pdf"
+  },
+  "invoice_0091.pdf": {
+    "layout": "classic",
+    "vendor": "Lara-Arnold",
+    "invoice_number": "INV-0091",
+    "date": "05/07/2024",
+    "date_iso": "2024-05-07",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Nearly face feel",
+        "quantity": 12,
+        "unit_price": 204.28,
+        "line_total": 2451.36
+      },
+      {
+        "description": "Church remember record",
+        "quantity": 12,
+        "unit_price": 268.78,
+        "line_total": 3225.36
+      },
+      {
+        "description": "Company gun difference",
+        "quantity": 5,
+        "unit_price": 332.98,
+        "line_total": 1664.9
+      },
+      {
+        "description": "World society door",
+        "quantity": 9,
+        "unit_price": 328.61,
+        "line_total": 2957.49
+      },
+      {
+        "description": "Management guess occur",
+        "quantity": 8,
+        "unit_price": 57.71,
+        "line_total": 461.68
+      }
+    ],
+    "subtotal": 10760.79,
+    "tax": 860.86,
+    "issue": null,
+    "total": 11621.65,
+    "expected_total": 11621.65
+  },
+  "invoice_0092.pdf": {
+    "layout": "ledger",
+    "vendor": "Morrow-Jones",
+    "invoice_number": "INV-0092",
+    "date": "04.09.2025",
+    "date_iso": "2025-09-04",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Partner beat finally",
+        "quantity": 7,
+        "unit_price": 486.38,
+        "line_total": 3404.66
+      },
+      {
+        "description": "Yourself rest moment",
+        "quantity": 6,
+        "unit_price": 400.64,
+        "line_total": 2403.84
+      }
+    ],
+    "subtotal": 5808.5,
+    "tax": 1161.7,
+    "issue": null,
+    "total": 6970.2,
+    "expected_total": 6970.2
+  },
+  "invoice_0093.pdf": {
+    "layout": "letterhead",
+    "vendor": "Bowman, White and Burch",
+    "invoice_number": "INV-0093",
+    "date": "2024-09-13",
+    "date_iso": "2024-09-13",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Win politics last",
+        "quantity": 2,
+        "unit_price": 155.02,
+        "line_total": 310.04
+      },
+      {
+        "description": "Quite general there",
+        "quantity": 11,
+        "unit_price": 381.96,
+        "line_total": 4201.56
+      }
+    ],
+    "subtotal": 4511.6,
+    "tax": 857.2,
+    "issue": null,
+    "total": 5368.8,
+    "expected_total": 5368.8
+  },
+  "invoice_0094.pdf": {
+    "layout": "classic",
+    "vendor": "Donovan-Perez",
+    "invoice_number": "INV-0094",
+    "date": "08/24/2025",
+    "date_iso": "2025-08-24",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Item treat area",
+        "quantity": 11,
+        "unit_price": 181.62,
+        "line_total": 1997.82
+      },
+      {
+        "description": "Buy check clearly",
+        "quantity": 10,
+        "unit_price": 31.36,
+        "line_total": 313.6
+      }
+    ],
+    "subtotal": 2311.42,
+    "tax": 184.91,
+    "issue": null,
+    "total": 2496.33,
+    "expected_total": 2496.33
+  },
+  "invoice_0095.pdf": {
+    "layout": "ledger",
+    "vendor": "Morgan, Bradshaw and Williams",
+    "invoice_number": "INV-0095",
+    "date": "28.06.2024",
+    "date_iso": "2024-06-28",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Way million exist",
+        "quantity": 9,
+        "unit_price": 431.97,
+        "line_total": 3887.73
+      },
+      {
+        "description": "Bad cultural what",
+        "quantity": 8,
+        "unit_price": 187.29,
+        "line_total": 1498.32
+      },
+      {
+        "description": "Ever person pass",
+        "quantity": 3,
+        "unit_price": 388.6,
+        "line_total": 1165.8
+      },
+      {
+        "description": "Behavior political option",
+        "quantity": 7,
+        "unit_price": 421.01,
+        "line_total": 2947.07
+      },
+      {
+        "description": "Oil commercial person",
+        "quantity": 8,
+        "unit_price": 64.79,
+        "line_total": 518.32
+      }
+    ],
+    "subtotal": 10017.24,
+    "tax": 2003.45,
+    "issue": null,
+    "total": 12020.69,
+    "expected_total": 12020.69
+  },
+  "invoice_0096.pdf": {
+    "layout": "letterhead",
+    "vendor": "Webb-Ballard",
+    "invoice_number": "INV-0096",
+    "date": null,
+    "date_iso": null,
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Tell ball we",
+        "quantity": 7,
+        "unit_price": 223.43,
+        "line_total": 1564.01
+      },
+      {
+        "description": "Side enough decision",
+        "quantity": 6,
+        "unit_price": 444.17,
+        "line_total": 2665.02
+      },
+      {
+        "description": "Occur peace air",
+        "quantity": 2,
+        "unit_price": 110.39,
+        "line_total": 220.78
+      },
+      {
+        "description": "Threat nation politics",
+        "quantity": 6,
+        "unit_price": 274.77,
+        "line_total": 1648.62
+      }
+    ],
+    "subtotal": 6098.43,
+    "tax": 1158.7,
+    "issue": "missing_field",
+    "missing_field": "date",
+    "total": 7257.13,
+    "expected_total": 7257.13
+  },
+  "invoice_0097.pdf": {
+    "layout": "classic",
+    "vendor": "Anderson-Wood",
+    "invoice_number": "INV-0097",
+    "date": "05/22/2025",
+    "date_iso": "2025-05-22",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Rate father authority",
+        "quantity": 11,
+        "unit_price": 267.44,
+        "line_total": 2941.84
+      },
+      {
+        "description": "Art keep machine",
+        "quantity": 9,
+        "unit_price": 29.04,
+        "line_total": 261.36
+      },
+      {
+        "description": "Daughter parent fine",
+        "quantity": 8,
+        "unit_price": 62.71,
+        "line_total": 501.68
+      },
+      {
+        "description": "Responsibility safe team",
+        "quantity": 6,
+        "unit_price": 170.41,
+        "line_total": 1022.46
+      }
+    ],
+    "subtotal": 4727.34,
+    "tax": 378.19,
+    "issue": null,
+    "total": 5105.53,
+    "expected_total": 5105.53
+  },
+  "invoice_0098.pdf": {
+    "layout": "ledger",
+    "vendor": "Dougherty-Lin",
+    "invoice_number": "INV-0098",
+    "date": "27.11.2024",
+    "date_iso": "2024-11-27",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "No five letter",
+        "quantity": 7,
+        "unit_price": 342.24,
+        "line_total": 2395.68
+      },
+      {
+        "description": "Environment easy best",
+        "quantity": 1,
+        "unit_price": 436.0,
+        "line_total": 436.0
+      }
+    ],
+    "subtotal": 2831.68,
+    "tax": 566.34,
+    "issue": "wrong_total",
+    "total": 3487.91,
+    "expected_total": 3398.02
+  },
+  "invoice_0099.pdf": {
+    "layout": "letterhead",
+    "vendor": "Lewis LLC",
+    "invoice_number": "INV-0099",
+    "date": "2025-04-18",
+    "date_iso": "2025-04-18",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Industry while total",
+        "quantity": 1,
+        "unit_price": 127.93,
+        "line_total": 127.93
+      },
+      {
+        "description": "Spend value return",
+        "quantity": 9,
+        "unit_price": 242.09,
+        "line_total": 2178.81
+      },
+      {
+        "description": "Couple city you",
+        "quantity": 10,
+        "unit_price": 331.69,
+        "line_total": 3316.9
+      },
+      {
+        "description": "Level these market",
+        "quantity": 11,
+        "unit_price": 294.69,
+        "line_total": 3241.59
+      },
+      {
+        "description": "Bed hotel lead",
+        "quantity": 1,
+        "unit_price": 138.4,
+        "line_total": 138.4
+      }
+    ],
+    "subtotal": 9003.63,
+    "tax": 1710.69,
+    "issue": null,
+    "total": 10714.32,
+    "expected_total": 10714.32
+  },
+  "invoice_0100.pdf": {
+    "layout": "classic",
+    "vendor": "Duran-Ramirez",
+    "invoice_number": "INV-0100",
+    "date": "09/30/2024",
+    "date_iso": "2024-09-30",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Any example our",
+        "quantity": 3,
+        "unit_price": 193.76,
+        "line_total": 581.28
+      },
+      {
+        "description": "Successful pull experience",
+        "quantity": 8,
+        "unit_price": 462.6,
+        "line_total": 3700.8
+      },
+      {
+        "description": "Account blue care",
+        "quantity": 8,
+        "unit_price": 84.57,
+        "line_total": 676.56
+      },
+      {
+        "description": "Enough hand idea",
+        "quantity": 1,
+        "unit_price": 417.89,
+        "line_total": 417.89
+      },
+      {
+        "description": "And anything no",
+        "quantity": 10,
+        "unit_price": 161.82,
+        "line_total": 1618.2
+      },
+      {
+        "description": "Guy eye hit",
+        "quantity": 12,
+        "unit_price": 108.79,
+        "line_total": 1305.48
+      }
+    ],
+    "subtotal": 8300.21,
+    "tax": 664.02,
+    "issue": null,
+    "total": 8964.23,
+    "expected_total": 8964.23
+  }
+}
