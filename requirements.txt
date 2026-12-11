@@ -3,3 +3,7 @@ ReportLab
 pypdf
 python-dotenv
 google-genai
+fastapi
+uvicorn
+httpx
+python-multipart
