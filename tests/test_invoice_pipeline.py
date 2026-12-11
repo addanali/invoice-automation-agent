@@ -1,14 +1,20 @@
 from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from app import invoice_pipeline as pipeline
+from app.database import get_all_invoices, initialize_database, save_invoice
 from app.invoice_extraction import InvoiceAPIError
 
 
 class ProcessInvoiceTest(unittest.TestCase):
     def setUp(self):
         self.path = Path("invoice_0001.pdf")
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.db_path = Path(directory.name) / "invoices.db"
         self.invoice = {
             "vendor": "Example Supplies",
             "invoice_number": "INV-0001",
@@ -93,3 +99,95 @@ class ProcessInvoiceTest(unittest.TestCase):
             "is_duplicate": None,
             "processing_error": "Could not extract structured invoice data.",
         })
+
+    def test_database_pipeline_initializes_and_saves_approved_invoice(self):
+        self.assertFalse(self.db_path.exists())
+        result = pipeline.process_invoice_with_database(self.path, self.db_path, layout="classic")
+
+        self.assertEqual(result["status"], "approved")
+        self.assertEqual(result["database_id"], 1)
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+        self.extract_invoice_data.assert_called_once_with("Sample invoice text", layout="classic")
+
+    def test_database_pipeline_does_not_save_existing_duplicate(self):
+        existing = {**self.invoice, "vendor": " example supplies ", "invoice_number": "inv-0001"}
+        initialize_database(self.db_path)
+        save_invoice(existing, self.db_path)
+
+        with patch.object(pipeline, "save_invoice") as save:
+            result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        save.assert_not_called()
+        self.assertEqual(result["status"], "duplicate")
+        self.assertTrue(result["is_duplicate"])
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(get_all_invoices(self.db_path), [existing])
+
+    def test_database_pipeline_does_not_save_rejected_invoice(self):
+        self.invoice["total"] = 99
+        with patch.object(pipeline, "save_invoice") as save:
+            result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        save.assert_not_called()
+        self.assertEqual(result["status"], "rejected")
+        self.assertEqual(result["errors"], ["Subtotal plus tax does not match total."])
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(get_all_invoices(self.db_path), [])
+
+    def test_database_pipeline_does_not_save_after_extraction_failure(self):
+        self.extract_invoice_data.side_effect = InvoiceAPIError("Private API details")
+        with patch.object(pipeline, "save_invoice") as save:
+            result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        save.assert_not_called()
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["processing_error"], "Could not extract structured invoice data.")
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(get_all_invoices(self.db_path), [])
+
+    def test_database_pipeline_handles_duplicate_found_during_save(self):
+        initialize_database(self.db_path)
+        save_invoice(self.invoice, self.db_path)
+        # Simulate a history snapshot taken before the matching invoice was saved.
+        with patch.object(pipeline, "get_all_invoices", return_value=[]):
+            result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        self.assertEqual(result["status"], "duplicate")
+        self.assertEqual(result["invoice"], self.invoice)
+        self.assertTrue(result["is_duplicate"])
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+
+    def test_database_pipeline_handles_initialization_failure(self):
+        blocked_path = self.db_path.parent / "missing" / "invoices.db"
+        result = pipeline.process_invoice_with_database(self.path, blocked_path)
+
+        self.assertEqual(result, {
+            "invoice": None,
+            "status": "failed",
+            "errors": [],
+            "warnings": [],
+            "is_duplicate": None,
+            "processing_error": "Could not load the invoice database.",
+            "database_id": None,
+        })
+        self.extract_pdf_text.assert_not_called()
+
+    def test_database_pipeline_handles_read_failure(self):
+        with patch.object(pipeline, "get_all_invoices", side_effect=ValueError("Private row details")):
+            result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(result["processing_error"], "Could not load the invoice database.")
+        self.extract_pdf_text.assert_not_called()
+
+    def test_database_pipeline_handles_save_failure(self):
+        with patch.object(pipeline, "save_invoice", side_effect=sqlite3.Error("Private write details")):
+            result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["invoice"], self.invoice)
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(result["processing_error"], "Could not save the invoice to the database.")
+        self.assertEqual(get_all_invoices(self.db_path), [])

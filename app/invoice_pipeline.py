@@ -1,7 +1,9 @@
 """Process one invoice through extraction, validation, and duplicate checking."""
 
 from pathlib import Path
+import sqlite3
 
+from app.database import DuplicateInvoiceError, get_all_invoices, initialize_database, save_invoice
 from app.duplicate_detection import is_duplicate_invoice
 from app.invoice_extraction import InvoiceExtractionError, extract_invoice_data
 from app.invoice_validation import validate_invoice
@@ -53,4 +55,40 @@ def process_invoice(
         warnings=validation["warnings"],
         is_duplicate=duplicate,
     )
+    return result
+
+
+def process_invoice_with_database(
+    pdf_path: str | Path,
+    db_path: str | Path,
+    *,
+    layout: str | None = None,
+) -> dict:
+    """Process an invoice using stored history, then save it if approved."""
+    try:
+        initialize_database(db_path)
+        existing_invoices = get_all_invoices(db_path)
+    except (sqlite3.Error, OSError, TypeError, ValueError, OverflowError):
+        return {
+            "invoice": None,
+            "status": "failed",
+            "errors": [],
+            "warnings": [],
+            "is_duplicate": None,
+            "processing_error": "Could not load the invoice database.",
+            "database_id": None,
+        }
+
+    result = process_invoice(pdf_path, existing_invoices, layout=layout)
+    result["database_id"] = None
+    if result["status"] != "approved":
+        return result
+
+    try:
+        result["database_id"] = save_invoice(result["invoice"], db_path)
+    except DuplicateInvoiceError:
+        # Another process may have saved the invoice since we loaded the history.
+        result.update(status="duplicate", is_duplicate=True)
+    except (sqlite3.Error, OSError, TypeError, ValueError, OverflowError):
+        result.update(status="failed", processing_error="Could not save the invoice to the database.")
     return result
