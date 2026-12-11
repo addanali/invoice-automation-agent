@@ -114,3 +114,107 @@ class InvoiceUploadTest(unittest.TestCase):
 
         self.assertEqual(response.status_code, 500)
         self.assertEqual(existing.read_bytes(), b"Existing upload")
+
+
+class InvoiceProcessingApiTest(unittest.TestCase):
+    def setUp(self):
+        self.client = self.enterContext(TestClient(app))
+        directory = Path(self.enterContext(TemporaryDirectory())).resolve()
+        self.upload_dir = directory / "uploads"
+        self.database_path = directory / "invoices.db"
+        self.enterContext(patch.object(main, "UPLOAD_DIR", self.upload_dir))
+        self.enterContext(patch.object(main, "DATABASE_PATH", self.database_path))
+        self.pipeline = self.enterContext(patch.object(main, "process_invoice_with_database"))
+
+    def _upload_invoice(self):
+        root = Path(__file__).resolve().parents[1]
+        pdf = (root / "data" / "synthetic" / "pdfs" / "invoice_0001.pdf").read_bytes()
+        response = self.client.post("/invoices/upload", files={
+            "file": ("invoice.pdf", pdf, "application/pdf"),
+        })
+        self.assertEqual(response.status_code, 201)
+        return response.json()["upload_id"]
+
+    def test_processes_uploaded_pdf_and_passes_correct_paths(self):
+        upload_id = self._upload_invoice()
+        result = {"status": "approved", "invoice": {"invoice_number": "INV-0001"}, "database_id": 1}
+        self.pipeline.return_value = result
+
+        response = self.client.post(f"/invoices/{upload_id}/process")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), result)
+        self.pipeline.assert_called_once_with(
+            self.upload_dir / f"{upload_id}.pdf", self.database_path, layout=None
+        )
+
+    def test_passes_each_supported_layout_to_pipeline(self):
+        upload_id = self._upload_invoice()
+        self.pipeline.return_value = {"status": "approved"}
+
+        for layout in ("classic", "ledger", "letterhead"):
+            with self.subTest(layout=layout):
+                self.pipeline.reset_mock()
+                response = self.client.post(f"/invoices/{upload_id}/process", params={"layout": layout})
+
+                self.assertEqual(response.status_code, 200)
+                self.pipeline.assert_called_once_with(
+                    self.upload_dir / f"{upload_id}.pdf", self.database_path, layout=layout
+                )
+
+    def test_rejects_invalid_layout_without_calling_pipeline(self):
+        upload_id = self._upload_invoice()
+
+        response = self.client.post(f"/invoices/{upload_id}/process", params={"layout": "unknown"})
+
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json()["detail"][0]["loc"], ["query", "layout"])
+        self.pipeline.assert_not_called()
+
+    def test_rejects_invalid_upload_ids(self):
+        for upload_id in ("a" * 31, "a" * 33, "g" * 32, "..%5coutside"):
+            with self.subTest(upload_id=upload_id):
+                response = self.client.post(f"/invoices/{upload_id}/process")
+                self.assertEqual(response.status_code, 400)
+        self.pipeline.assert_not_called()
+
+    def test_returns_not_found_for_missing_pdf(self):
+        response = self.client.post(f"/invoices/{'a' * 32}/process")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json(), {"detail": "Uploaded PDF not found."})
+        self.pipeline.assert_not_called()
+
+    def test_does_not_follow_symlink_outside_upload_directory(self):
+        upload_id = "a" * 32
+        self.upload_dir.mkdir()
+        outside = self.upload_dir.parent / "outside.pdf"
+        outside.write_bytes(b"%PDF-1.7")
+        try:
+            (self.upload_dir / f"{upload_id}.pdf").symlink_to(outside)
+        except (OSError, NotImplementedError):
+            self.skipTest("Creating symlinks is unavailable in this environment.")
+
+        response = self.client.post(f"/invoices/{upload_id}/process")
+
+        self.assertEqual(response.status_code, 404)
+        self.pipeline.assert_not_called()
+
+    def test_returns_pipeline_failure_result_as_json(self):
+        upload_id = self._upload_invoice()
+        result = {"status": "failed", "processing_error": "Could not extract structured invoice data."}
+        self.pipeline.return_value = result
+
+        response = self.client.post(f"/invoices/{upload_id}/process")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), result)
+
+    def test_returns_safe_error_if_pipeline_raises(self):
+        upload_id = self._upload_invoice()
+        self.pipeline.side_effect = RuntimeError("Private pipeline details")
+
+        response = self.client.post(f"/invoices/{upload_id}/process")
+
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.json(), {"detail": "Could not process the uploaded PDF."})

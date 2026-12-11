@@ -1,13 +1,17 @@
 """HTTP API for the Invoice Automation Agent."""
 
 from pathlib import Path
-from typing import Annotated
+import re
+from typing import Annotated, Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
+from app.invoice_pipeline import process_invoice_with_database
+
 
 UPLOAD_DIR = Path(__file__).resolve().parents[1] / "data" / "uploads"
+DATABASE_PATH = UPLOAD_DIR.parent / "invoices.db"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 UPLOAD_CHUNK_BYTES = 64 * 1024
 PDF_SIGNATURE = b"%PDF-"
@@ -76,3 +80,27 @@ def upload_invoice(file: Annotated[UploadFile, File()]) -> dict[str, str | int]:
         "size_bytes": size_bytes,
         "status": "uploaded",
     }
+
+
+@app.post("/invoices/{upload_id}/process")
+def process_uploaded_invoice(
+    upload_id: str, layout: Literal["classic", "ledger", "letterhead"] | None = None
+) -> dict:
+    if re.fullmatch(r"[0-9a-fA-F]{32}", upload_id) is None:
+        raise HTTPException(status_code=400, detail="Upload ID must contain exactly 32 hexadecimal characters.")
+
+    try:
+        upload_dir = UPLOAD_DIR.resolve()
+        pdf_path = upload_dir / f"{upload_id.lower()}.pdf"
+        # A resolved path that differs from the UUID path is not a direct upload file.
+        if pdf_path.resolve(strict=True) != pdf_path or not pdf_path.is_file():
+            raise HTTPException(status_code=404, detail="Uploaded PDF not found.")
+    except (FileNotFoundError, NotADirectoryError):
+        raise HTTPException(status_code=404, detail="Uploaded PDF not found.") from None
+    except (OSError, RuntimeError):
+        raise HTTPException(status_code=500, detail="Could not access the uploaded PDF.") from None
+
+    try:
+        return process_invoice_with_database(pdf_path, DATABASE_PATH, layout=layout)
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not process the uploaded PDF.") from None
