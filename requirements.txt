@@ -1,3 +1,5 @@
 Faker
 ReportLab
 pypdf
+python-dotenv
+google-genai
