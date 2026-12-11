@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from app import invoice_pipeline as pipeline
-from app.database import get_all_invoices, initialize_database, save_invoice
+from app.database import get_all_invoices, get_pending_reviews, initialize_database, save_invoice
 from app.invoice_extraction import InvoiceAPIError
 
 
@@ -106,7 +106,9 @@ class ProcessInvoiceTest(unittest.TestCase):
 
         self.assertEqual(result["status"], "approved")
         self.assertEqual(result["database_id"], 1)
+        self.assertIsNone(result["review_id"])
         self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+        self.assertEqual(get_pending_reviews(self.db_path), [])
         self.extract_invoice_data.assert_called_once_with("Sample invoice text", layout="classic")
 
     def test_database_pipeline_does_not_save_existing_duplicate(self):
@@ -121,18 +123,59 @@ class ProcessInvoiceTest(unittest.TestCase):
         self.assertEqual(result["status"], "duplicate")
         self.assertTrue(result["is_duplicate"])
         self.assertIsNone(result["database_id"])
+        self.assertIsNone(result["review_id"])
         self.assertEqual(get_all_invoices(self.db_path), [existing])
+        self.assertEqual(get_pending_reviews(self.db_path), [])
 
-    def test_database_pipeline_does_not_save_rejected_invoice(self):
+    def test_database_pipeline_queues_invalid_invoice_with_validation_messages(self):
         self.invoice["total"] = 99
-        with patch.object(pipeline, "save_invoice") as save:
+        validation = pipeline.validate_invoice(self.invoice)
+        validation["warnings"] = ["Review payment terms."]
+        with patch.object(pipeline, "validate_invoice", return_value=validation):
             result = pipeline.process_invoice_with_database(self.path, self.db_path)
 
-        save.assert_not_called()
-        self.assertEqual(result["status"], "rejected")
-        self.assertEqual(result["errors"], ["Subtotal plus tax does not match total."])
-        self.assertIsNone(result["database_id"])
+        self.assertEqual(result, {
+            "invoice": self.invoice,
+            "status": "pending_review",
+            "errors": ["Subtotal plus tax does not match total."],
+            "warnings": ["Review payment terms."],
+            "is_duplicate": False,
+            "processing_error": None,
+            "database_id": None,
+            "review_id": 1,
+        })
+        review, = get_pending_reviews(self.db_path)
+        self.assertEqual(review["status"], "pending")
+        for field in ("review_id", "invoice", "errors", "warnings"):
+            self.assertEqual(review[field], result[field])
         self.assertEqual(get_all_invoices(self.db_path), [])
+
+    def test_database_pipeline_does_not_queue_invalid_duplicate(self):
+        original = self.invoice.copy()
+        initialize_database(self.db_path)
+        save_invoice(original, self.db_path)
+        self.invoice["total"] = 99
+
+        result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        self.assertEqual(result["status"], "rejected")
+        self.assertTrue(result["is_duplicate"])
+        self.assertIsNone(result["review_id"])
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(get_pending_reviews(self.db_path), [])
+        self.assertEqual(get_all_invoices(self.db_path), [original])
+
+    def test_database_pipeline_does_not_queue_after_pdf_failure(self):
+        self.extract_pdf_text.side_effect = ValueError("Private PDF details")
+
+        result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertIsNone(result["review_id"])
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(get_pending_reviews(self.db_path), [])
+        self.assertEqual(get_all_invoices(self.db_path), [])
+        self.extract_invoice_data.assert_not_called()
 
     def test_database_pipeline_does_not_save_after_extraction_failure(self):
         self.extract_invoice_data.side_effect = InvoiceAPIError("Private API details")
@@ -143,7 +186,9 @@ class ProcessInvoiceTest(unittest.TestCase):
         self.assertEqual(result["status"], "failed")
         self.assertEqual(result["processing_error"], "Could not extract structured invoice data.")
         self.assertIsNone(result["database_id"])
+        self.assertIsNone(result["review_id"])
         self.assertEqual(get_all_invoices(self.db_path), [])
+        self.assertEqual(get_pending_reviews(self.db_path), [])
 
     def test_database_pipeline_handles_duplicate_found_during_save(self):
         initialize_database(self.db_path)
@@ -170,6 +215,7 @@ class ProcessInvoiceTest(unittest.TestCase):
             "is_duplicate": None,
             "processing_error": "Could not load the invoice database.",
             "database_id": None,
+            "review_id": None,
         })
         self.extract_pdf_text.assert_not_called()
 
@@ -190,4 +236,20 @@ class ProcessInvoiceTest(unittest.TestCase):
         self.assertEqual(result["invoice"], self.invoice)
         self.assertIsNone(result["database_id"])
         self.assertEqual(result["processing_error"], "Could not save the invoice to the database.")
+        self.assertEqual(get_all_invoices(self.db_path), [])
+
+    def test_database_pipeline_handles_review_write_failure(self):
+        self.invoice["total"] = 99
+        with patch.object(
+            pipeline, "submit_invoice_for_review", side_effect=sqlite3.Error("Private queue details")
+        ):
+            result = pipeline.process_invoice_with_database(self.path, self.db_path)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["processing_error"], "Could not submit the invoice for review.")
+        self.assertEqual(result["invoice"], self.invoice)
+        self.assertEqual(result["errors"], ["Subtotal plus tax does not match total."])
+        self.assertIsNone(result["review_id"])
+        self.assertIsNone(result["database_id"])
+        self.assertEqual(get_pending_reviews(self.db_path), [])
         self.assertEqual(get_all_invoices(self.db_path), [])
