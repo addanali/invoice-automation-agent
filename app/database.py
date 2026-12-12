@@ -151,6 +151,43 @@ def get_dashboard_metrics(db_path: str | Path) -> dict[str, int]:
     return dict(counts)
 
 
+def get_processing_analytics(db_path: str | Path) -> dict[str, int | float | None]:
+    """Calculate attempt counts and percentage rates from one SQLite snapshot."""
+    with closing(sqlite3.connect(db_path)) as connection:
+        connection.row_factory = sqlite3.Row
+        analytics = connection.execute("""
+            WITH attempts AS (
+                SELECT history.status, history.review_id, history.database_id, review.status AS review_status,
+                       history.completed_at IS NOT NULL AND history.status <> 'processing' AS completed
+                FROM invoice_processing_history AS history
+                LEFT JOIN review_queue AS review ON review.id = history.review_id
+            ), counts AS (
+                SELECT COUNT(*) AS total_attempts,
+                       COUNT(CASE WHEN completed THEN 1 END) AS completed_attempts,
+                       COUNT(CASE WHEN completed AND status IN ('approved', 'rejected', 'duplicate', 'failed')
+                                  THEN 1 END) AS resolved_attempts,
+                       COUNT(CASE WHEN completed AND status = 'approved' AND database_id IS NOT NULL
+                                  THEN 1 END) AS approved_attempts,
+                       COUNT(CASE WHEN completed AND status = 'approved' AND database_id IS NOT NULL
+                                  AND review_id IS NULL THEN 1 END) AS automatically_approved,
+                       COUNT(CASE WHEN completed AND status = 'approved' AND database_id IS NOT NULL
+                                  AND review_id IS NOT NULL THEN 1 END) AS human_approved,
+                       COUNT(CASE WHEN completed AND status = 'pending_review' AND review_status = 'pending'
+                                  THEN 1 END) AS tracked_pending_reviews,
+                       COUNT(CASE WHEN completed AND status = 'failed' THEN 1 END) AS failed_attempts,
+                       COUNT(CASE WHEN completed AND status = 'duplicate' THEN 1 END) AS duplicate_attempts,
+                       COUNT(CASE WHEN completed AND status = 'rejected' THEN 1 END) AS rejected_attempts,
+                       COUNT(CASE WHEN completed AND review_id IS NOT NULL THEN 1 END) AS human_review_attempts
+                FROM attempts
+            )
+            SELECT counts.*,
+                   100.0 * human_review_attempts / NULLIF(completed_attempts, 0) AS human_review_rate,
+                   100.0 * approved_attempts / NULLIF(resolved_attempts, 0) AS approval_rate
+            FROM counts
+        """).fetchone()
+    return dict(analytics)
+
+
 def _insert_review(connection: sqlite3.Connection, values: tuple[str, str, str]) -> int:
     cursor = connection.execute("""
         INSERT INTO review_queue (invoice_json, errors_json, warnings_json)

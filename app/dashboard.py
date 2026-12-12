@@ -184,6 +184,81 @@ else:
                 column.text(str(value) if value is not None else "Unavailable")
 
 
+PROCESSING_ANALYTICS_URL = "http://127.0.0.1:8000/metrics/processing"
+ANALYTICS_COUNT_ROWS = (
+    {
+        "total_attempts": "Total Processing Attempts",
+        "automatically_approved": "Automatic Approvals",
+        "human_approved": "Human Approvals",
+        "tracked_pending_reviews": "Tracked Pending Reviews",
+    },
+    {
+        "failed_attempts": "Failed Attempts",
+        "duplicate_attempts": "Duplicate Attempts",
+        "rejected_attempts": "Rejected Attempts",
+    },
+)
+
+
+def is_processing_analytics(analytics):
+    if not isinstance(analytics, dict):
+        return False
+    count_fields = (
+        *ANALYTICS_COUNT_ROWS[0], *ANALYTICS_COUNT_ROWS[1],
+        "human_review_attempts", "completed_attempts", "approved_attempts", "resolved_attempts",
+    )
+    if any(type(analytics.get(key)) is not int or analytics[key] < 0 for key in count_fields):
+        return False
+    for rate_field, denominator in (("human_review_rate", "completed_attempts"), ("approval_rate", "resolved_attempts")):
+        if rate_field not in analytics:
+            return False
+        rate = analytics[rate_field]
+        if analytics[denominator] == 0:
+            if rate is not None:
+                return False
+        elif type(rate) not in (int, float) or not 0 <= rate <= 100:
+            return False
+    return True
+
+
+def display_processing_rate(column, label, rate, counts):
+    column.metric(label, "Unavailable" if rate is None else f"{rate:.1f}%")
+    column.caption(counts)
+
+
+def display_processing_analytics(analytics):
+    for labels in ANALYTICS_COUNT_ROWS:
+        columns = st.columns(len(labels))
+        for column, (key, label) in zip(columns, labels.items()):
+            column.metric(label, analytics[key])
+
+    human_review, approval = st.columns(2)
+    display_processing_rate(
+        human_review, "Human-Review Rate", analytics["human_review_rate"],
+        f"{analytics['human_review_attempts']} sent to review / {analytics['completed_attempts']} completed attempts",
+    )
+    display_processing_rate(
+        approval, "Approval Rate Among Resolved Attempts", analytics["approval_rate"],
+        f"{analytics['approved_attempts']} approved / {analytics['resolved_attempts']} resolved attempts",
+    )
+
+
+st.header("Processing Analytics")
+
+try:
+    with urlopen(PROCESSING_ANALYTICS_URL, timeout=5) as response:
+        analytics = json.load(response)
+except (HTTPError, OSError):
+    st.error("Could not load processing analytics. Check that the FastAPI backend is running.")
+except ValueError:
+    st.error("The backend returned an invalid processing analytics response.")
+else:
+    if is_processing_analytics(analytics):
+        display_processing_analytics(analytics)
+    else:
+        st.error("The backend returned an invalid processing analytics response.")
+
+
 PROCESSING_HISTORY_URL = "http://127.0.0.1:8000/invoices/history"
 HISTORY_COLUMNS = {
     "processing_id": "Processing ID",

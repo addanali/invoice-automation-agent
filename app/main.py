@@ -15,6 +15,7 @@ from app.database import (
     get_approved_invoice_summaries,
     get_dashboard_metrics,
     get_pending_reviews,
+    get_processing_analytics,
     get_processing_history,
     initialize_database,
     reject_review,
@@ -190,3 +191,12 @@ def dashboard_metrics() -> dict[str, int]:
         return get_dashboard_metrics(DATABASE_PATH)
     except Exception:
         raise HTTPException(status_code=500, detail="Could not load dashboard metrics.") from None
+
+
+@app.get("/metrics/processing")
+def processing_analytics() -> dict[str, int | float | None]:
+    try:
+        initialize_database(DATABASE_PATH)
+        return get_processing_analytics(DATABASE_PATH)
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not load processing analytics.") from None

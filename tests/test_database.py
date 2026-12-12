@@ -14,6 +14,7 @@ from app.database import (
     get_all_invoices,
     get_dashboard_metrics,
     get_pending_reviews,
+    get_processing_analytics,
     get_processing_history,
     initialize_database,
     reject_review,
@@ -395,6 +396,82 @@ class ProcessingHistoryDatabaseTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.db_path = Path(directory.name) / "invoices.db"
         initialize_database(self.db_path)
+
+    def test_analytics_keep_rates_undefined_without_completed_attempts(self):
+        empty = get_processing_analytics(self.db_path)
+        self.assertEqual(empty, {
+            "total_attempts": 0, "completed_attempts": 0, "resolved_attempts": 0, "approved_attempts": 0,
+            "automatically_approved": 0, "human_approved": 0, "tracked_pending_reviews": 0,
+            "failed_attempts": 0, "duplicate_attempts": 0, "rejected_attempts": 0, "human_review_attempts": 0,
+            "human_review_rate": None, "approval_rate": None,
+        })
+
+        create_processing_record(self.db_path)
+
+        self.assertEqual(get_processing_analytics(self.db_path), {**empty, "total_attempts": 1})
+
+    def test_analytics_distinguish_pending_reviews_from_resolved_rejections(self):
+        processing_id = create_processing_record(self.db_path)
+        review_id = submit_invoice_for_review({}, ["Missing fields"], [], self.db_path, processing_id=processing_id)
+
+        pending = get_processing_analytics(self.db_path)
+        self.assertEqual(pending["completed_attempts"], 1)
+        self.assertEqual(pending["tracked_pending_reviews"], 1)
+        self.assertEqual(pending["resolved_attempts"], 0)
+        self.assertEqual(pending["human_review_attempts"], 1)
+        self.assertEqual(pending["human_review_rate"], 100.0)
+        self.assertIsNone(pending["approval_rate"])
+
+        reject_review(review_id, self.db_path)
+
+        self.assertEqual(get_processing_analytics(self.db_path), {
+            **pending, "tracked_pending_reviews": 0, "resolved_attempts": 1,
+            "rejected_attempts": 1, "approval_rate": 0.0,
+        })
+
+    def test_analytics_report_a_real_zero_review_rate_for_completed_attempts(self):
+        processing_id = create_processing_record(self.db_path)
+        update_processing_record(processing_id, "failed", self.db_path)
+
+        analytics = get_processing_analytics(self.db_path)
+
+        self.assertEqual(analytics["completed_attempts"], 1)
+        self.assertEqual(analytics["resolved_attempts"], 1)
+        self.assertEqual(analytics["human_review_attempts"], 0)
+        self.assertEqual(analytics["human_review_rate"], 0.0)
+        self.assertEqual(analytics["approval_rate"], 0.0)
+
+    def test_analytics_count_tracked_attempts_and_distinguish_approval_paths(self):
+        save_upload_metadata("upload-1", "invoice.pdf", self.db_path)
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        automatic_id = create_processing_record(self.db_path, upload_id="upload-1")
+        save_invoice(invoice, self.db_path, processing_id=automatic_id)
+        duplicate_id = create_processing_record(self.db_path, upload_id="upload-1")
+        update_processing_record(duplicate_id, "duplicate", self.db_path)
+
+        for number, decide in (("INV-2", approve_review), ("INV-3", reject_review), ("INV-4", None)):
+            processing_id = create_processing_record(self.db_path)
+            review_id = submit_invoice_for_review(
+                {**invoice, "invoice_number": number}, ["Check tax"], [], self.db_path, processing_id=processing_id,
+            )
+            if decide is not None:
+                decide(review_id, self.db_path)
+        for status in ("failed", "rejected"):
+            update_processing_record(create_processing_record(self.db_path), status, self.db_path)
+        create_processing_record(self.db_path)
+
+        submit_invoice_for_review(invoice, [], [], self.db_path)
+        legacy_review = submit_invoice_for_review({**invoice, "invoice_number": "INV-5"}, [], [], self.db_path)
+        approve_review(legacy_review, self.db_path)
+
+        self.assertEqual(get_processing_analytics(self.db_path), {
+            "total_attempts": 8, "completed_attempts": 7, "resolved_attempts": 6, "approved_attempts": 2,
+            "automatically_approved": 1, "human_approved": 1, "tracked_pending_reviews": 1,
+            "failed_attempts": 1, "duplicate_attempts": 1, "rejected_attempts": 2, "human_review_attempts": 3,
+            "human_review_rate": 300 / 7, "approval_rate": 200 / 6,
+        })
+        self.assertEqual(get_dashboard_metrics(self.db_path)["pending_reviews"], 2)
+        self.assertEqual(get_dashboard_metrics(self.db_path)["total_saved_invoices"], 3)
 
     def assert_utc_timestamp(self, timestamp, earliest):
         parsed = datetime.fromisoformat(timestamp).replace(tzinfo=timezone.utc)

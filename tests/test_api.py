@@ -387,6 +387,55 @@ class DashboardMetricsApiTest(unittest.TestCase):
                 self.assertEqual(response.status_code, 500)
                 self.assertEqual(response.json(), {"detail": "Could not load dashboard metrics."})
 
+    def test_processing_analytics_returns_only_counts_and_rates(self):
+        initialize_database(self.database_path)
+        invoice = {"vendor": "Example Supplies", "invoice_number": "INV-1"}
+        save_invoice(invoice, self.database_path, processing_id=create_processing_record(self.database_path))
+        submit_invoice_for_review(
+            {**invoice, "invoice_number": "INV-2"}, ["Check total"], [], self.database_path,
+            processing_id=create_processing_record(self.database_path),
+        )
+        submit_invoice_for_review(invoice, [], [], self.database_path)
+
+        response = self.client.get("/metrics/processing")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {
+            "total_attempts": 2, "completed_attempts": 2, "resolved_attempts": 1, "approved_attempts": 1,
+            "automatically_approved": 1, "human_approved": 0, "tracked_pending_reviews": 1,
+            "failed_attempts": 0, "duplicate_attempts": 0, "rejected_attempts": 0, "human_review_attempts": 1,
+            "human_review_rate": 50.0, "approval_rate": 100.0,
+        })
+        metrics = self.client.get("/metrics")
+        self.assertEqual(metrics.status_code, 200)
+        self.assertEqual(metrics.json(), {
+            "total_saved_invoices": 1, "pending_reviews": 2, "approved_reviews": 0,
+            "rejected_reviews": 0, "total_reviews": 2,
+        })
+
+    def test_processing_analytics_initializes_database_and_returns_null_rates(self):
+        self.assertFalse(self.database_path.exists())
+
+        response = self.client.get("/metrics/processing")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(self.database_path.is_file())
+        self.assertEqual(response.json(), {
+            "total_attempts": 0, "completed_attempts": 0, "resolved_attempts": 0, "approved_attempts": 0,
+            "automatically_approved": 0, "human_approved": 0, "tracked_pending_reviews": 0,
+            "failed_attempts": 0, "duplicate_attempts": 0, "rejected_attempts": 0, "human_review_attempts": 0,
+            "human_review_rate": None, "approval_rate": None,
+        })
+
+    def test_processing_analytics_database_errors_are_generic(self):
+        for operation in ("initialize_database", "get_processing_analytics"):
+            with self.subTest(operation=operation):
+                with patch.object(main, operation, side_effect=sqlite3.OperationalError("Private database details")):
+                    response = self.client.get("/metrics/processing")
+
+                self.assertEqual(response.status_code, 500)
+                self.assertEqual(response.json(), {"detail": "Could not load processing analytics."})
+
 
 class ApprovedInvoicesApiTest(unittest.TestCase):
     def setUp(self):
