@@ -17,6 +17,7 @@ from app.database import (
     get_pending_reviews,
     initialize_database,
     reject_review,
+    save_upload_metadata,
 )
 from app.invoice_pipeline import process_invoice_with_database
 
@@ -75,6 +76,11 @@ def upload_invoice(file: Annotated[UploadFile, File()]) -> dict[str, str | int]:
                     if size_bytes > MAX_UPLOAD_BYTES:
                         raise HTTPException(status_code=413, detail="PDF exceeds the 10 MB upload limit.")
                     destination.write(chunk)
+        try:
+            initialize_database(DATABASE_PATH)
+            save_upload_metadata(upload_id, original_filename, DATABASE_PATH)
+        except Exception:
+            raise HTTPException(status_code=500, detail="Could not save upload metadata.") from None
         saved = True
     except OSError:
         raise HTTPException(status_code=500, detail="Could not store the uploaded PDF.") from None

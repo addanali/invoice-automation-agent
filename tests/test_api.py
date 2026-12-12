@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
@@ -50,7 +51,9 @@ class InvoiceUploadTest(unittest.TestCase):
         self.client = self.enterContext(TestClient(app))
         directory = self.enterContext(TemporaryDirectory())
         self.upload_dir = Path(directory) / "uploads"
+        self.database_path = Path(directory) / "invoices.db"
         self.enterContext(patch.object(main, "UPLOAD_DIR", self.upload_dir))
+        self.enterContext(patch.object(main, "DATABASE_PATH", self.database_path))
         root = Path(__file__).resolve().parents[1]
         self.pdf = (root / "data" / "synthetic" / "pdfs" / "invoice_0001.pdf").read_bytes()
 
@@ -58,6 +61,10 @@ class InvoiceUploadTest(unittest.TestCase):
         return self.client.post("/invoices/upload", files={
             "file": (filename, self.pdf if content is None else content, mime_type),
         })
+
+    def _upload_metadata(self):
+        with closing(sqlite3.connect(self.database_path)) as connection:
+            return connection.execute("SELECT upload_id, original_filename FROM uploads ORDER BY upload_id").fetchall()
 
     def test_uploads_pdf_and_returns_storage_metadata(self):
         response = self._upload("invoice.PDF", mime_type="application/octet-stream")
@@ -74,16 +81,19 @@ class InvoiceUploadTest(unittest.TestCase):
             "status": "uploaded",
         })
         self.assertEqual((self.upload_dir / payload["stored_filename"]).read_bytes(), self.pdf)
+        self.assertEqual(self._upload_metadata(), [(upload_id, "invoice.PDF")])
 
     def test_rejects_invalid_extension(self):
         response = self._upload("invoice.txt")
         self.assertEqual(response.status_code, 400)
         self.assertFalse(self.upload_dir.exists())
+        self.assertFalse(self.database_path.exists())
 
     def test_rejects_invalid_signature_despite_pdf_mime_type(self):
         response = self._upload(content=b"Not a PDF")
         self.assertEqual(response.status_code, 400)
         self.assertFalse(self.upload_dir.exists())
+        self.assertFalse(self.database_path.exists())
 
     def test_rejects_oversized_upload_and_removes_partial_file(self):
         limit = 10 * 1024 * 1024
@@ -92,8 +102,9 @@ class InvoiceUploadTest(unittest.TestCase):
 
         self.assertEqual(response.status_code, 413)
         self.assertEqual(list(self.upload_dir.iterdir()), [])
+        self.assertFalse(self.database_path.exists())
 
-    def test_generated_filenames_are_unique(self):
+    def test_uploads_with_same_original_filename_have_distinct_files_and_metadata(self):
         first = self._upload()
         second = self._upload()
 
@@ -101,6 +112,34 @@ class InvoiceUploadTest(unittest.TestCase):
         self.assertEqual(second.status_code, 201)
         self.assertNotEqual(first.json()["stored_filename"], second.json()["stored_filename"])
         self.assertEqual(len(list(self.upload_dir.iterdir())), 2)
+        self.assertEqual(self._upload_metadata(), sorted([
+            (first.json()["upload_id"], "invoice.pdf"),
+            (second.json()["upload_id"], "invoice.pdf"),
+        ]))
+
+    def test_metadata_write_failure_removes_only_the_new_pdf(self):
+        existing = self._upload("existing.pdf")
+        self.assertEqual(existing.status_code, 201)
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            connection.execute("""
+                CREATE TRIGGER reject_upload_metadata BEFORE INSERT ON uploads
+                BEGIN SELECT RAISE(ABORT, 'Private database details'); END
+            """)
+
+        response = self._upload()
+
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.json(), {"detail": "Could not save upload metadata."})
+        self.assertEqual(list(self.upload_dir.iterdir()), [self.upload_dir / existing.json()["stored_filename"]])
+        self.assertEqual(self._upload_metadata(), [(existing.json()["upload_id"], "existing.pdf")])
+
+    def test_database_initialization_failure_removes_the_new_pdf(self):
+        with patch.object(main, "DATABASE_PATH", self.upload_dir):
+            response = self._upload()
+
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.json(), {"detail": "Could not save upload metadata."})
+        self.assertEqual(list(self.upload_dir.iterdir()), [])
 
     def test_original_filename_cannot_choose_storage_path(self):
         response = self._upload("../outside.pdf")
