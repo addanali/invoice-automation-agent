@@ -1,14 +1,18 @@
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
+from threading import Event
 import unittest
 
 from app.database import (
     DuplicateInvoiceError,
     ReviewNotPendingError,
+    _insert_invoice,
+    _invoice_values,
     approve_review,
     create_processing_record,
     get_all_invoices,
@@ -54,6 +58,20 @@ class InvoiceDatabaseTest(unittest.TestCase):
         initialize_database(self.db_path)
 
         self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+
+    def test_failed_initialization_rolls_back_tables_created_before_the_failure(self):
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("CREATE TABLE existing (value TEXT)")
+            connection.execute("CREATE INDEX review_queue ON existing (value)")
+            connection.execute("INSERT INTO existing VALUES (?)", ("preserved",))
+
+        with self.assertRaisesRegex(sqlite3.OperationalError, "review_queue"):
+            initialize_database(self.db_path)
+
+        with closing(sqlite3.connect(self.db_path)) as connection:
+            names = connection.execute("SELECT name FROM sqlite_master ORDER BY name").fetchall()
+            self.assertEqual(names, [("existing",), ("review_queue",)])
+            self.assertEqual(connection.execute("SELECT value FROM existing").fetchall(), [("preserved",)])
 
     def test_empty_database_returns_empty_list(self):
         initialize_database(self.db_path)
@@ -336,7 +354,13 @@ class InvoiceDatabaseTest(unittest.TestCase):
         initialize_database(self.db_path)
         review_id = self._submit_linked_review()
         extra_id = create_processing_record(self.db_path)
-        update_processing_record(extra_id, "pending_review", self.db_path, review_id=review_id)
+        # Simulate an ambiguous link persisted before link validation was added.
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("""
+                UPDATE invoice_processing_history
+                SET review_id = ?, status = 'pending_review', completed_at = CURRENT_TIMESTAMP
+                WHERE processing_id = ?
+            """, (review_id, extra_id))
         before_review = self._review_history(review_id)
         before_history = get_processing_history(self.db_path)
 
@@ -370,6 +394,33 @@ class InvoiceDatabaseTest(unittest.TestCase):
             with self.subTest(invoice=candidate):
                 with self.assertRaises(DuplicateInvoiceError):
                     save_invoice(candidate, self.db_path)
+
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+
+    def test_concurrent_normalized_duplicate_insert_loses_after_first_commit(self):
+        initialize_database(self.db_path)
+        duplicate = {**self.invoice, "vendor": " o'BRIEN supplies ", "invoice_number": " inv-0001 "}
+        loser_entered_insert = Event()
+
+        def mark_insert(statement):
+            if "INSERT INTO invoices" in statement:
+                loser_entered_insert.set()
+
+        def insert_duplicate():
+            with closing(sqlite3.connect(self.db_path)) as loser, loser:
+                loser.execute("BEGIN")
+                loser.set_trace_callback(mark_insert)
+                return _insert_invoice(loser, _invoice_values(duplicate))
+
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            with closing(sqlite3.connect(self.db_path)) as winner, winner:
+                winner.execute("BEGIN IMMEDIATE")
+                _insert_invoice(winner, _invoice_values(self.invoice))
+                losing_insert = executor.submit(insert_duplicate)
+                self.assertTrue(loser_entered_insert.wait(timeout=5), "Losing connection did not reach the INSERT")
+
+            with self.assertRaises(DuplicateInvoiceError):
+                losing_insert.result(timeout=5)
 
         self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
 
@@ -626,6 +677,38 @@ class ProcessingHistoryDatabaseTest(unittest.TestCase):
         self.assertEqual(record["invoice_number"], invoice["invoice_number"])
         self.assertEqual(record["validation_errors"], errors)
         self.assertIsNotNone(record["completed_at"])
+
+    def test_finalized_attempt_cannot_be_reused_for_another_invoice_or_review(self):
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        approval_id = create_processing_record(self.db_path)
+        save_invoice(invoice, self.db_path, processing_id=approval_id)
+        review_attempt_id = create_processing_record(self.db_path)
+        submit_invoice_for_review(invoice, ["Check tax"], [], self.db_path, processing_id=review_attempt_id)
+        before_history = get_processing_history(self.db_path)
+        before_reviews = get_pending_reviews(self.db_path)
+        next_invoice = {**invoice, "invoice_number": "INV-2"}
+
+        for processing_id in (approval_id, review_attempt_id):
+            with self.subTest(processing_id=processing_id):
+                with self.assertRaisesRegex(LookupError, "'processing' status"):
+                    save_invoice(next_invoice, self.db_path, processing_id=processing_id)
+                with self.assertRaisesRegex(LookupError, "'processing' status"):
+                    submit_invoice_for_review(next_invoice, [], [], self.db_path, processing_id=processing_id)
+                self.assertEqual(get_all_invoices(self.db_path), [invoice])
+                self.assertEqual(get_pending_reviews(self.db_path), before_reviews)
+                self.assertEqual(get_processing_history(self.db_path), before_history)
+
+    def test_review_cannot_be_linked_to_a_second_processing_attempt(self):
+        original_id = create_processing_record(self.db_path)
+        review_id = submit_invoice_for_review({}, ["Missing fields"], [], self.db_path, processing_id=original_id)
+        other_id = create_processing_record(self.db_path)
+        before = get_processing_history(self.db_path)
+
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "already linked to another processing record"):
+            update_processing_record(other_id, "pending_review", self.db_path, review_id=review_id)
+
+        self.assertEqual(get_processing_history(self.db_path), before)
+        self.assertEqual(get_pending_reviews(self.db_path)[0]["review_id"], review_id)
 
     def test_history_update_failure_rolls_back_invoice_and_review_inserts(self):
         invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}

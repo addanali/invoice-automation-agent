@@ -20,6 +20,7 @@ class ReviewNotPendingError(LookupError):
 def initialize_database(db_path: str | Path) -> None:
     """Create the database tables if needed."""
     with closing(sqlite3.connect(db_path)) as connection, connection:
+        connection.execute("BEGIN")
         connection.execute("""
             CREATE TABLE IF NOT EXISTS invoices (
                 id INTEGER PRIMARY KEY,
@@ -105,7 +106,7 @@ def save_invoice(invoice: dict, db_path: str | Path, *, processing_id: int | Non
                 processing_id, "approved", vendor=invoice["vendor"], invoice_number=invoice["invoice_number"],
                 database_id=database_id,
             )
-            _update_processing_record(connection, history_values)
+            _update_processing_record(connection, history_values, require_processing=True)
     return database_id
 
 
@@ -221,7 +222,7 @@ def submit_invoice_for_review(
                 invoice_number=invoice_number if isinstance(invoice_number, str) else None,
                 validation_errors=errors, review_id=review_id,
             )
-            _update_processing_record(connection, history_values)
+            _update_processing_record(connection, history_values, require_processing=True)
     return review_id
 
 
@@ -384,16 +385,29 @@ def _processing_outcome_values(
     }
 
 
-def _update_processing_record(connection: sqlite3.Connection, values: dict[str, str | int | None]) -> None:
+def _update_processing_record(
+    connection: sqlite3.Connection, values: dict[str, str | int | None], *, require_processing: bool = False
+) -> None:
+    if values["review_id"] is not None:
+        existing = connection.execute("""
+            SELECT 1 FROM invoice_processing_history
+            WHERE review_id = :review_id AND processing_id <> :processing_id
+            LIMIT 1
+        """, values).fetchone()
+        if existing is not None:
+            raise sqlite3.IntegrityError("This review is already linked to another processing record.")
+
     cursor = connection.execute("""
         UPDATE invoice_processing_history
         SET status = :status, vendor = :vendor, invoice_number = :invoice_number,
             validation_errors_json = :validation_errors_json, processing_error = :processing_error,
             completed_at = COALESCE(completed_at, CURRENT_TIMESTAMP),
             database_id = :database_id, review_id = :review_id
-        WHERE processing_id = :processing_id
-    """, values)
+        WHERE processing_id = :processing_id AND (:require_processing = 0 OR status = 'processing')
+    """, {**values, "require_processing": require_processing})
     if cursor.rowcount != 1:
+        if require_processing:
+            raise LookupError("No processing record in 'processing' status exists for this ID.")
         raise LookupError("No processing record exists for this ID.")
 
 
