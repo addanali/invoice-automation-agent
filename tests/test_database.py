@@ -383,6 +383,98 @@ class ProcessingHistoryDatabaseTest(unittest.TestCase):
             """).fetchone()[0]
         self.assertEqual(json.loads(stored), errors)
 
+    def test_invoice_insert_commits_with_approved_history(self):
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        processing_id = create_processing_record(self.db_path)
+
+        database_id = save_invoice(invoice, self.db_path, processing_id=processing_id)
+
+        self.assertEqual(get_all_invoices(self.db_path), [invoice])
+        record, = get_processing_history(self.db_path)
+        self.assertEqual(record["processing_id"], processing_id)
+        self.assertEqual(record["status"], "approved")
+        self.assertEqual(record["database_id"], database_id)
+        self.assertIsNone(record["review_id"])
+        self.assertEqual(record["vendor"], invoice["vendor"])
+        self.assertEqual(record["invoice_number"], invoice["invoice_number"])
+        self.assertIsNotNone(record["completed_at"])
+
+    def test_review_insert_commits_with_pending_history(self):
+        invoice = {"vendor": False, "invoice_number": "INV-1"}
+        errors = ["Vendor must be a non-empty string."]
+        warnings = ["Check the source document."]
+        processing_id = create_processing_record(self.db_path)
+
+        review_id = submit_invoice_for_review(invoice, errors, warnings, self.db_path, processing_id=processing_id)
+
+        review, = get_pending_reviews(self.db_path)
+        self.assertEqual(review["review_id"], review_id)
+        self.assertEqual(review["invoice"], invoice)
+        self.assertEqual(review["errors"], errors)
+        self.assertEqual(review["warnings"], warnings)
+        record, = get_processing_history(self.db_path)
+        self.assertEqual(record["processing_id"], processing_id)
+        self.assertEqual(record["status"], "pending_review")
+        self.assertEqual(record["review_id"], review_id)
+        self.assertIsNone(record["database_id"])
+        self.assertIsNone(record["vendor"])
+        self.assertEqual(record["invoice_number"], invoice["invoice_number"])
+        self.assertEqual(record["validation_errors"], errors)
+        self.assertIsNotNone(record["completed_at"])
+
+    def test_history_update_failure_rolls_back_invoice_and_review_inserts(self):
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        processing_id = create_processing_record(self.db_path)
+        before = get_processing_history(self.db_path)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("""
+                CREATE TRIGGER block_processing_outcome BEFORE UPDATE ON invoice_processing_history
+                BEGIN SELECT RAISE(ABORT, 'Forced history update failure'); END
+            """)
+
+        for write in (
+            lambda: save_invoice(invoice, self.db_path, processing_id=processing_id),
+            lambda: submit_invoice_for_review(invoice, [], [], self.db_path, processing_id=processing_id),
+        ):
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "Forced history update failure"):
+                write()
+            self.assertEqual(get_dashboard_metrics(self.db_path)["total_saved_invoices"], 0)
+            self.assertEqual(get_dashboard_metrics(self.db_path)["total_reviews"], 0)
+            self.assertEqual(get_processing_history(self.db_path), before)
+
+    def test_commit_failure_rolls_back_invoice_and_history(self):
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        processing_id = create_processing_record(self.db_path)
+        before = get_processing_history(self.db_path)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("""
+                CREATE TABLE deferred_upload_reference (
+                    upload_id TEXT REFERENCES uploads (upload_id) DEFERRABLE INITIALLY DEFERRED
+                )
+            """)
+            connection.execute("""
+                CREATE TRIGGER add_deferred_reference AFTER UPDATE ON invoice_processing_history
+                BEGIN INSERT INTO deferred_upload_reference VALUES ('missing'); END
+            """)
+
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "FOREIGN KEY constraint failed"):
+            save_invoice(invoice, self.db_path, processing_id=processing_id)
+
+        self.assertEqual(get_all_invoices(self.db_path), [])
+        self.assertEqual(get_processing_history(self.db_path), before)
+
+    def test_inserts_without_processing_id_leave_history_untouched(self):
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        create_processing_record(self.db_path)
+        before = get_processing_history(self.db_path)
+
+        self.assertEqual(save_invoice(invoice, self.db_path), 1)
+        self.assertEqual(submit_invoice_for_review(invoice, [], [], self.db_path), 1)
+
+        self.assertEqual(get_all_invoices(self.db_path), [invoice])
+        self.assertEqual(get_pending_reviews(self.db_path)[0]["invoice"], invoice)
+        self.assertEqual(get_processing_history(self.db_path), before)
+
     def test_updating_a_review_outcome_preserves_first_completion_time(self):
         invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
         errors = ["Check total"]

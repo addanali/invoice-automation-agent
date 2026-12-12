@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from app import invoice_pipeline
-from app.database import get_all_invoices, get_pending_reviews
+from app.database import get_all_invoices, get_pending_reviews, get_processing_history
 from app.review_cli import run_review_cli
 
 
@@ -63,6 +63,11 @@ class InvoiceWorkflowTest(unittest.TestCase):
         self.assertEqual(review["errors"], result["errors"])
         self.assertEqual(review["warnings"], result["warnings"])
         self.assertEqual(get_all_invoices(self.db_path), [])
+        history, = get_processing_history(self.db_path)
+        self.assertEqual(history["status"], "pending_review")
+        self.assertEqual(history["review_id"], review_id)
+        self.assertIsNone(history["database_id"])
+        self.assertEqual(history["validation_errors"], result["errors"])
 
         output = StringIO()
         with patch("builtins.input", side_effect=["2", str(review_id), "4"]), redirect_stdout(output):
@@ -77,6 +82,7 @@ class InvoiceWorkflowTest(unittest.TestCase):
             ).fetchone()
         self.assertEqual(status, "approved")
         self.assertIsNotNone(decided_at)
+        self.assertEqual(get_processing_history(self.db_path), [history])
 
     def test_valid_unique_invoice_is_automatically_approved_and_saved(self):
         result = self._process_invoice(self.invoice)
@@ -87,6 +93,12 @@ class InvoiceWorkflowTest(unittest.TestCase):
         self.assertIsNone(result["review_id"])
         self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
         self.assertEqual(get_pending_reviews(self.db_path), [])
+        history, = get_processing_history(self.db_path)
+        self.assertEqual(history["status"], "approved")
+        self.assertEqual(history["database_id"], result["database_id"])
+        self.assertIsNone(history["review_id"])
+        self.assertEqual(history["vendor"], self.invoice["vendor"])
+        self.assertEqual(history["invoice_number"], self.invoice["invoice_number"])
 
     def test_second_processing_of_same_invoice_creates_no_invoice_or_review(self):
         first = self._process_invoice(self.invoice)
@@ -99,3 +111,10 @@ class InvoiceWorkflowTest(unittest.TestCase):
         self.assertIsNone(second["review_id"])
         self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
         self.assertEqual(get_pending_reviews(self.db_path), [])
+        duplicate, approval = get_processing_history(self.db_path)
+        self.assertNotEqual(duplicate["processing_id"], approval["processing_id"])
+        self.assertEqual(duplicate["status"], "duplicate")
+        self.assertIsNone(duplicate["database_id"])
+        self.assertIsNone(duplicate["review_id"])
+        self.assertEqual(approval["status"], "approved")
+        self.assertEqual(approval["database_id"], first["database_id"])
