@@ -12,6 +12,7 @@ from app.database import (
     DuplicateInvoiceError,
     ReviewNotPendingError,
     approve_review,
+    get_approved_invoice_summaries,
     get_dashboard_metrics,
     get_pending_reviews,
     initialize_database,
@@ -115,6 +116,15 @@ def process_uploaded_invoice(
         return process_invoice_with_database(pdf_path, DATABASE_PATH, layout=layout)
     except Exception:
         raise HTTPException(status_code=500, detail="Could not process the uploaded PDF.") from None
+
+
+@app.get("/invoices")
+def list_approved_invoices() -> list[dict]:
+    try:
+        initialize_database(DATABASE_PATH)
+        return get_approved_invoice_summaries(DATABASE_PATH)
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not load approved invoices.") from None
 
 
 @app.get("/reviews/pending")

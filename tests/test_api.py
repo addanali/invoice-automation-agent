@@ -8,7 +8,13 @@ from uuid import UUID
 from fastapi.testclient import TestClient
 
 from app import main
-from app.database import DuplicateInvoiceError, ReviewNotPendingError
+from app.database import (
+    DuplicateInvoiceError,
+    ReviewNotPendingError,
+    initialize_database,
+    save_invoice,
+    submit_invoice_for_review,
+)
 from app.main import app
 
 
@@ -338,3 +344,51 @@ class DashboardMetricsApiTest(unittest.TestCase):
 
                 self.assertEqual(response.status_code, 500)
                 self.assertEqual(response.json(), {"detail": "Could not load dashboard metrics."})
+
+
+class ApprovedInvoicesApiTest(unittest.TestCase):
+    def setUp(self):
+        self.client = self.enterContext(TestClient(app))
+        directory = self.enterContext(TemporaryDirectory())
+        self.database_path = Path(directory) / "invoices.db"
+        self.enterContext(patch.object(main, "DATABASE_PATH", self.database_path))
+
+    def test_lists_saved_invoices_with_database_ids_and_summary_fields(self):
+        initialize_database(self.database_path)
+        invoice = {
+            "vendor": "Example Supplies",
+            "invoice_number": "INV-0001",
+            "date": "03/05/2025",
+            "date_iso": "2025-03-05",
+            "total": 0,
+            "currency": "USD",
+            "line_items": [],
+        }
+        record_id = save_invoice(invoice, self.database_path)
+        submit_invoice_for_review({**invoice, "invoice_number": "INV-0002"}, [], [], self.database_path)
+
+        response = self.client.get("/invoices")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [{
+            "database_id": record_id,
+            "vendor": "Example Supplies",
+            "invoice_number": "INV-0001",
+            "date": "2025-03-05",
+            "total": 0,
+            "currency": "USD",
+        }])
+
+    def test_returns_empty_list_for_new_database(self):
+        response = self.client.get("/invoices")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [])
+
+    def test_returns_safe_error_on_database_failure(self):
+        with patch.object(
+            main, "get_approved_invoice_summaries", side_effect=sqlite3.OperationalError("Private database details")
+        ):
+            response = self.client.get("/invoices")
+
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.json(), {"detail": "Could not load approved invoices."})

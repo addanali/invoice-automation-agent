@@ -80,6 +80,25 @@ def get_all_invoices(db_path: str | Path) -> list[dict]:
     return [json.loads(row[0]) for row in rows]
 
 
+def get_approved_invoice_summaries(db_path: str | Path) -> list[dict]:
+    """Return saved invoice IDs and the fields shown in the dashboard."""
+    with closing(sqlite3.connect(db_path)) as connection:
+        rows = connection.execute("SELECT id, invoice_json FROM invoices ORDER BY id").fetchall()
+
+    summaries = []
+    for database_id, invoice_json in rows:
+        invoice = json.loads(invoice_json)
+        summaries.append({
+            "database_id": database_id,
+            "vendor": invoice.get("vendor"),
+            "invoice_number": invoice.get("invoice_number"),
+            "date": invoice.get("date_iso") or invoice.get("date"),
+            "total": invoice.get("total"),
+            "currency": invoice.get("currency"),
+        })
+    return summaries
+
+
 def get_dashboard_metrics(db_path: str | Path) -> dict[str, int]:
     """Count saved invoices and reviews in an initialized database."""
     with closing(sqlite3.connect(db_path)) as connection:

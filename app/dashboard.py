@@ -143,3 +143,42 @@ else:
     else:
         for review in reviews:
             display_review(review)
+
+
+APPROVED_INVOICES_URL = "http://127.0.0.1:8000/invoices"
+APPROVED_INVOICE_COLUMNS = {
+    "database_id": "Database ID",
+    "vendor": "Vendor",
+    "invoice_number": "Invoice Number",
+    "date": "Invoice Date",
+    "total": "Total",
+    "currency": "Currency",
+}
+
+st.header("Approved Invoices")
+
+try:
+    with urlopen(APPROVED_INVOICES_URL, timeout=5) as response:
+        approved_invoices = json.load(response)
+except (HTTPError, OSError):
+    st.error("Could not load approved invoices. Check that the FastAPI backend is running.")
+except ValueError:
+    st.error("The backend returned an invalid approved invoices response.")
+else:
+    if not isinstance(approved_invoices, list) or not all(
+        isinstance(invoice, dict) and APPROVED_INVOICE_COLUMNS.keys() <= invoice.keys()
+        for invoice in approved_invoices
+    ):
+        st.error("The backend returned an invalid approved invoices response.")
+    elif not approved_invoices:
+        st.info("No approved invoices yet.")
+    else:
+        headers = st.columns(len(APPROVED_INVOICE_COLUMNS))
+        for column, label in zip(headers, APPROVED_INVOICE_COLUMNS.values()):
+            column.caption(label)
+
+        for invoice in approved_invoices:
+            cells = st.columns(len(APPROVED_INVOICE_COLUMNS))
+            for column, key in zip(cells, APPROVED_INVOICE_COLUMNS):
+                value = invoice[key]
+                column.text(str(value) if value is not None else "Unavailable")
