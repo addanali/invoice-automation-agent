@@ -1,4 +1,5 @@
 from pathlib import Path
+import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -7,6 +8,7 @@ from uuid import UUID
 from fastapi.testclient import TestClient
 
 from app import main
+from app.database import DuplicateInvoiceError, ReviewNotPendingError
 from app.main import app
 
 
@@ -218,3 +220,80 @@ class InvoiceProcessingApiTest(unittest.TestCase):
 
         self.assertEqual(response.status_code, 500)
         self.assertEqual(response.json(), {"detail": "Could not process the uploaded PDF."})
+
+
+class InvoiceReviewApiTest(unittest.TestCase):
+    def setUp(self):
+        self.client = self.enterContext(TestClient(app))
+        self.database_path = Path("test-reviews.db")
+        self.enterContext(patch.object(main, "DATABASE_PATH", self.database_path))
+        self.initialize = self.enterContext(patch.object(main, "initialize_database"))
+        self.list_reviews = self.enterContext(patch.object(main, "get_pending_reviews"))
+        self.approve = self.enterContext(patch.object(main, "approve_review"))
+        self.reject = self.enterContext(patch.object(main, "reject_review"))
+
+    def test_lists_pending_reviews(self):
+        reviews = [{
+            "review_id": 7, "invoice": {"vendor": "Example Supplies"}, "errors": ["Missing total"],
+            "warnings": [], "status": "pending",
+        }]
+        self.list_reviews.return_value = reviews
+
+        response = self.client.get("/reviews/pending")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), reviews)
+        self.initialize.assert_called_once_with(self.database_path)
+        self.list_reviews.assert_called_once_with(self.database_path)
+
+    def test_lists_empty_queue(self):
+        self.list_reviews.return_value = []
+        response = self.client.get("/reviews/pending")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [])
+
+    def test_approves_pending_review(self):
+        self.approve.return_value = 12
+        response = self.client.post("/reviews/7/approve")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"message": "Review approved.", "database_id": 12})
+        self.approve.assert_called_once_with(7, self.database_path)
+
+    def test_rejects_pending_review(self):
+        response = self.client.post("/reviews/7/reject")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"message": "Review rejected."})
+        self.reject.assert_called_once_with(7, self.database_path)
+
+    def test_missing_or_decided_review_returns_not_found(self):
+        for action, operation in (("approve", self.approve), ("reject", self.reject)):
+            with self.subTest(action=action):
+                operation.side_effect = ReviewNotPendingError("Private review details")
+                response = self.client.post(f"/reviews/7/{action}")
+                self.assertEqual(response.status_code, 404)
+                self.assertEqual(response.json(), {"detail": "Pending review not found."})
+
+    def test_duplicate_approval_returns_conflict(self):
+        self.approve.side_effect = DuplicateInvoiceError("Private invoice details")
+        response = self.client.post("/reviews/7/approve")
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(response.json(), {"detail": "Invoice already exists. The review remains pending."})
+
+    def test_database_errors_return_safe_messages(self):
+        for request, path, operation, detail in (
+            (self.client.get, "/reviews/pending", self.list_reviews, "Could not load pending reviews."),
+            (self.client.post, "/reviews/7/approve", self.approve, "Could not approve the review."),
+            (self.client.post, "/reviews/7/reject", self.reject, "Could not reject the review."),
+        ):
+            with self.subTest(path=path):
+                operation.side_effect = sqlite3.OperationalError("Private database details")
+                response = request(path)
+                self.assertEqual(response.status_code, 500)
+                self.assertEqual(response.json(), {"detail": detail})
+
+    def test_invalid_review_ids_never_reach_database(self):
+        for review_id in ("invalid", "0", str(2**63)):
+            with self.subTest(review_id=review_id):
+                self.assertEqual(self.client.post(f"/reviews/{review_id}/approve").status_code, 422)
+        self.initialize.assert_not_called()
+        self.approve.assert_not_called()

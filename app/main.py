@@ -6,7 +6,16 @@ from typing import Annotated, Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import Path as PathParameter
 
+from app.database import (
+    DuplicateInvoiceError,
+    ReviewNotPendingError,
+    approve_review,
+    get_pending_reviews,
+    initialize_database,
+    reject_review,
+)
 from app.invoice_pipeline import process_invoice_with_database
 
 
@@ -15,6 +24,7 @@ DATABASE_PATH = UPLOAD_DIR.parent / "invoices.db"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 UPLOAD_CHUNK_BYTES = 64 * 1024
 PDF_SIGNATURE = b"%PDF-"
+ReviewID = Annotated[int, PathParameter(ge=1, le=2**63 - 1)]
 
 
 app = FastAPI(
@@ -104,3 +114,38 @@ def process_uploaded_invoice(
         return process_invoice_with_database(pdf_path, DATABASE_PATH, layout=layout)
     except Exception:
         raise HTTPException(status_code=500, detail="Could not process the uploaded PDF.") from None
+
+
+@app.get("/reviews/pending")
+def list_pending_reviews() -> list[dict]:
+    try:
+        initialize_database(DATABASE_PATH)
+        return get_pending_reviews(DATABASE_PATH)
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not load pending reviews.") from None
+
+
+@app.post("/reviews/{review_id}/approve")
+def approve_pending_review(review_id: ReviewID) -> dict[str, str | int]:
+    try:
+        initialize_database(DATABASE_PATH)
+        database_id = approve_review(review_id, DATABASE_PATH)
+    except ReviewNotPendingError:
+        raise HTTPException(status_code=404, detail="Pending review not found.") from None
+    except DuplicateInvoiceError:
+        raise HTTPException(status_code=409, detail="Invoice already exists. The review remains pending.") from None
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not approve the review.") from None
+    return {"message": "Review approved.", "database_id": database_id}
+
+
+@app.post("/reviews/{review_id}/reject")
+def reject_pending_review(review_id: ReviewID) -> dict[str, str]:
+    try:
+        initialize_database(DATABASE_PATH)
+        reject_review(review_id, DATABASE_PATH)
+    except ReviewNotPendingError:
+        raise HTTPException(status_code=404, detail="Pending review not found.") from None
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not reject the review.") from None
+    return {"message": "Review rejected."}
