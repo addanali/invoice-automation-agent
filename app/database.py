@@ -1,9 +1,12 @@
-"""Store complete extracted invoices and human review decisions in SQLite."""
+"""Store invoices, human reviews, uploads, and processing history in SQLite."""
 
 from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
+
+
+_PROCESSING_OUTCOMES = ("approved", "pending_review", "rejected", "duplicate", "failed")
 
 
 class DuplicateInvoiceError(Exception):
@@ -15,7 +18,7 @@ class ReviewNotPendingError(LookupError):
 
 
 def initialize_database(db_path: str | Path) -> None:
-    """Create the invoice and review tables if needed."""
+    """Create the database tables if needed."""
     with closing(sqlite3.connect(db_path)) as connection, connection:
         connection.execute("""
             CREATE TABLE IF NOT EXISTS invoices (
@@ -36,6 +39,30 @@ def initialize_database(db_path: str | Path) -> None:
                     CHECK (status IN ('pending', 'approved', 'rejected')),
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 decided_at TEXT
+            )
+        """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS uploads (
+                upload_id TEXT PRIMARY KEY NOT NULL,
+                original_filename TEXT NOT NULL,
+                uploaded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS invoice_processing_history (
+                processing_id INTEGER PRIMARY KEY,
+                upload_id TEXT REFERENCES uploads (upload_id),
+                original_filename TEXT,
+                vendor TEXT,
+                invoice_number TEXT,
+                status TEXT NOT NULL DEFAULT 'processing'
+                    CHECK (status IN ('processing', 'approved', 'pending_review', 'rejected', 'duplicate', 'failed')),
+                validation_errors_json TEXT NOT NULL DEFAULT '[]',
+                processing_error TEXT,
+                started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                completed_at TEXT,
+                database_id INTEGER REFERENCES invoices (id),
+                review_id INTEGER REFERENCES review_queue (id)
             )
         """)
 
@@ -193,3 +220,100 @@ def reject_review(review_id: int, db_path: str | Path) -> None:
         connection.execute("BEGIN IMMEDIATE")
         _get_pending_invoice_json(connection, review_id)
         _set_review_decision(connection, review_id, "rejected")
+
+
+def save_upload_metadata(upload_id: str, original_filename: str, db_path: str | Path) -> None:
+    """Store the original filename for a new upload in an initialized database."""
+    if not isinstance(upload_id, str) or not upload_id.strip():
+        raise ValueError("upload_id must be a non-empty string.")
+    if not isinstance(original_filename, str) or not original_filename.strip():
+        raise ValueError("original_filename must be a non-empty string.")
+
+    with closing(sqlite3.connect(db_path)) as connection, connection:
+        connection.execute("""
+            INSERT INTO uploads (upload_id, original_filename) VALUES (?, ?)
+        """, (upload_id, original_filename))
+
+
+def create_processing_record(
+    db_path: str | Path, *, upload_id: str | None = None, original_filename: str | None = None
+) -> int:
+    """Start an attempt and return its ID, using the stored filename for a linked upload."""
+    if upload_id is not None and (not isinstance(upload_id, str) or not upload_id.strip()):
+        raise ValueError("upload_id must be a non-empty string or None.")
+    if original_filename is not None and not isinstance(original_filename, str):
+        raise ValueError("original_filename must be a string or None.")
+
+    with closing(sqlite3.connect(db_path)) as connection, connection:
+        connection.execute("PRAGMA foreign_keys = ON")
+        cursor = connection.execute("""
+            INSERT INTO invoice_processing_history (upload_id, original_filename)
+            VALUES (?, COALESCE((SELECT original_filename FROM uploads WHERE upload_id = ?), ?))
+        """, (upload_id, upload_id, original_filename))
+        return cursor.lastrowid
+
+
+def update_processing_record(
+    processing_id: int,
+    status: str,
+    db_path: str | Path,
+    *,
+    vendor: str | None = None,
+    invoice_number: str | None = None,
+    validation_errors: list[str] | None = None,
+    processing_error: str | None = None,
+    database_id: int | None = None,
+    review_id: int | None = None,
+) -> None:
+    """Replace all outcome fields and set the UTC completion time on the first update.
+
+    Omitted outcome fields are cleared. The attempt's source and start time are retained.
+    """
+    if not isinstance(status, str) or status not in _PROCESSING_OUTCOMES:
+        raise ValueError(f"status must be one of: {', '.join(_PROCESSING_OUTCOMES)}.")
+    if type(processing_id) is not int or not 1 <= processing_id <= 2**63 - 1:
+        raise ValueError("processing_id must be a positive SQLite integer.")
+    for name, value in (("database_id", database_id), ("review_id", review_id)):
+        if value is not None and (type(value) is not int or not 1 <= value <= 2**63 - 1):
+            raise ValueError(f"{name} must be a positive SQLite integer.")
+    for name, value in (
+        ("vendor", vendor), ("invoice_number", invoice_number), ("processing_error", processing_error),
+    ):
+        if value is not None and not isinstance(value, str):
+            raise ValueError(f"{name} must be a string or None.")
+    if validation_errors is None:
+        validation_errors = []
+    if not isinstance(validation_errors, list) or not all(isinstance(error, str) for error in validation_errors):
+        raise ValueError("validation_errors must be a list of strings or None.")
+
+    errors_json = json.dumps(validation_errors, allow_nan=False)
+    with closing(sqlite3.connect(db_path)) as connection, connection:
+        connection.execute("PRAGMA foreign_keys = ON")
+        cursor = connection.execute("""
+            UPDATE invoice_processing_history
+            SET status = ?, vendor = ?, invoice_number = ?, validation_errors_json = ?,
+                processing_error = ?, completed_at = COALESCE(completed_at, CURRENT_TIMESTAMP),
+                database_id = ?, review_id = ?
+            WHERE processing_id = ?
+        """, (status, vendor, invoice_number, errors_json, processing_error, database_id, review_id, processing_id))
+        if cursor.rowcount != 1:
+            raise LookupError("No processing record exists for this ID.")
+
+
+def get_processing_history(db_path: str | Path) -> list[dict]:
+    """Return attempts newest first with validation errors decoded as lists."""
+    with closing(sqlite3.connect(db_path)) as connection:
+        connection.row_factory = sqlite3.Row
+        rows = connection.execute("""
+            SELECT processing_id, upload_id, original_filename, vendor, invoice_number, status,
+                   validation_errors_json, processing_error, started_at, completed_at, database_id, review_id
+            FROM invoice_processing_history
+            ORDER BY started_at DESC, processing_id DESC
+        """).fetchall()
+
+    history = []
+    for row in rows:
+        record = dict(row)
+        record["validation_errors"] = json.loads(record.pop("validation_errors_json"))
+        history.append(record)
+    return history

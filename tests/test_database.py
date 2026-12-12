@@ -1,5 +1,5 @@
 from contextlib import closing
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
@@ -10,13 +10,17 @@ from app.database import (
     DuplicateInvoiceError,
     ReviewNotPendingError,
     approve_review,
+    create_processing_record,
     get_all_invoices,
     get_dashboard_metrics,
     get_pending_reviews,
+    get_processing_history,
     initialize_database,
     reject_review,
     save_invoice,
+    save_upload_metadata,
     submit_invoice_for_review,
+    update_processing_record,
 )
 
 
@@ -255,3 +259,197 @@ class InvoiceDatabaseTest(unittest.TestCase):
                         save_invoice({**self.invoice, field: value}, self.db_path)
 
         self.assertEqual(get_all_invoices(self.db_path), [])
+
+
+class ProcessingHistoryDatabaseTest(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.db_path = Path(directory.name) / "invoices.db"
+        initialize_database(self.db_path)
+
+    def assert_utc_timestamp(self, timestamp, earliest):
+        parsed = datetime.fromisoformat(timestamp).replace(tzinfo=timezone.utc)
+        self.assertGreaterEqual(parsed, earliest)
+        self.assertLessEqual(parsed, datetime.now(timezone.utc))
+
+    def test_initialization_is_additive_and_preserves_data_when_repeated(self):
+        self.assertEqual(get_processing_history(self.db_path), [])
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("DROP TABLE invoice_processing_history")
+            connection.execute("DROP TABLE uploads")
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        save_invoice(invoice, self.db_path)
+        review_id = submit_invoice_for_review(invoice, ["Check tax"], [], self.db_path)
+
+        initialize_database(self.db_path)
+        save_upload_metadata("upload-1", "original.pdf", self.db_path)
+        processing_id = create_processing_record(self.db_path, upload_id="upload-1")
+        initialize_database(self.db_path)
+
+        self.assertEqual(get_all_invoices(self.db_path), [invoice])
+        self.assertEqual(get_pending_reviews(self.db_path)[0]["review_id"], review_id)
+        self.assertEqual(get_processing_history(self.db_path)[0]["processing_id"], processing_id)
+
+    def test_saves_upload_metadata_with_utc_time_and_preserves_original_on_duplicate(self):
+        earliest = datetime.now(timezone.utc).replace(microsecond=0)
+        filename = "Supplier's invoice.pdf"
+        save_upload_metadata("upload-1", filename, self.db_path)
+        save_upload_metadata("upload-2", filename, self.db_path)
+        with self.assertRaises(sqlite3.IntegrityError):
+            save_upload_metadata("upload-1", "different.pdf", self.db_path)
+
+        with closing(sqlite3.connect(self.db_path)) as connection:
+            rows = connection.execute("""
+                SELECT upload_id, original_filename, uploaded_at FROM uploads ORDER BY upload_id
+            """).fetchall()
+        self.assertEqual([(row[0], row[1]) for row in rows], [("upload-1", filename), ("upload-2", filename)])
+        for _, _, uploaded_at in rows:
+            self.assert_utc_timestamp(uploaded_at, earliest)
+
+    def test_creates_distinct_attempts_for_same_upload_and_uses_saved_filename(self):
+        earliest = datetime.now(timezone.utc).replace(microsecond=0)
+        save_upload_metadata("upload-1", "original.pdf", self.db_path)
+        first = create_processing_record(self.db_path, upload_id="upload-1")
+        second = create_processing_record(self.db_path, upload_id="upload-1", original_filename="fallback.pdf")
+
+        history = get_processing_history(self.db_path)
+        self.assertGreater(second, first)
+        self.assertEqual([row["processing_id"] for row in history], [second, first])
+        for processing_id, row in zip((second, first), history):
+            self.assert_utc_timestamp(row["started_at"], earliest)
+            self.assertEqual(row, {
+                "processing_id": processing_id,
+                "upload_id": "upload-1",
+                "original_filename": "original.pdf",
+                "vendor": None,
+                "invoice_number": None,
+                "status": "processing",
+                "validation_errors": [],
+                "processing_error": None,
+                "started_at": row["started_at"],
+                "completed_at": None,
+                "database_id": None,
+                "review_id": None,
+            })
+
+    def test_orders_by_start_time_then_id_and_allows_legacy_uploads(self):
+        older_id = create_processing_record(self.db_path, original_filename="legacy.pdf")
+        newer_id = create_processing_record(self.db_path)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.executemany("""
+                UPDATE invoice_processing_history SET started_at = ? WHERE processing_id = ?
+            """, [("2025-01-02 00:00:00", older_id), ("2025-01-01 00:00:00", newer_id)])
+
+        first, second = get_processing_history(self.db_path)
+        self.assertEqual((first["processing_id"], second["processing_id"]), (older_id, newer_id))
+        self.assertEqual(first["original_filename"], "legacy.pdf")
+        self.assertIsNone(first["upload_id"])
+        self.assertIsNone(second["original_filename"])
+
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("UPDATE invoice_processing_history SET started_at = '2025-01-02 00:00:00'")
+        self.assertEqual([row["processing_id"] for row in get_processing_history(self.db_path)], [newer_id, older_id])
+
+    def test_records_outcomes_with_json_errors_and_optional_references(self):
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        database_id = save_invoice(invoice, self.db_path)
+        review_id = submit_invoice_for_review(invoice, [], [], self.db_path)
+        errors = ['Check "total"', "Tax amount €20\nexpected"]
+        cases = {
+            "approved": {**invoice, "database_id": database_id},
+            "pending_review": {**invoice, "review_id": review_id, "validation_errors": errors},
+            "rejected": {"validation_errors": errors},
+            "duplicate": invoice,
+            "failed": {"processing_error": "Could not extract structured invoice data."},
+        }
+        for status, fields in cases.items():
+            with self.subTest(status=status):
+                processing_id = create_processing_record(self.db_path, original_filename="invoice.pdf")
+                started = get_processing_history(self.db_path)[0]
+                earliest = datetime.now(timezone.utc).replace(microsecond=0)
+                update_processing_record(processing_id, status, self.db_path, **fields)
+
+                completed = get_processing_history(self.db_path)[0]
+                self.assert_utc_timestamp(completed["completed_at"], earliest)
+                self.assertGreaterEqual(completed["completed_at"], started["started_at"])
+                self.assertEqual(completed, {
+                    **started, "status": status, "completed_at": completed["completed_at"], **fields,
+                })
+
+        with closing(sqlite3.connect(self.db_path)) as connection:
+            stored = connection.execute("""
+                SELECT validation_errors_json FROM invoice_processing_history WHERE status = 'pending_review'
+            """).fetchone()[0]
+        self.assertEqual(json.loads(stored), errors)
+
+    def test_updating_a_review_outcome_preserves_first_completion_time(self):
+        invoice = {"vendor": "Paper Supply", "invoice_number": "INV-1"}
+        errors = ["Check total"]
+        review_id = submit_invoice_for_review(invoice, errors, [], self.db_path)
+        processing_id = create_processing_record(self.db_path, original_filename="invoice.pdf")
+        update_processing_record(
+            processing_id, "pending_review", self.db_path,
+            **invoice, review_id=review_id, validation_errors=errors,
+        )
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("""
+                UPDATE invoice_processing_history
+                SET started_at = '2025-01-01 00:00:00', completed_at = '2025-01-02 00:00:00'
+                WHERE processing_id = ?
+            """, (processing_id,))
+        before = get_processing_history(self.db_path)[0]
+
+        database_id = approve_review(review_id, self.db_path)
+        update_processing_record(
+            processing_id, "approved", self.db_path,
+            **invoice, review_id=review_id, validation_errors=errors, database_id=database_id,
+        )
+
+        self.assertEqual(get_processing_history(self.db_path), [{**before, "status": "approved", "database_id": database_id}])
+
+    def test_rejects_unknown_foreign_keys_without_changing_history(self):
+        with self.assertRaises(sqlite3.IntegrityError):
+            create_processing_record(self.db_path, upload_id="missing")
+        self.assertEqual(get_processing_history(self.db_path), [])
+        processing_id = create_processing_record(self.db_path)
+        before = get_processing_history(self.db_path)
+        for field in ("database_id", "review_id"):
+            with self.subTest(field=field), self.assertRaises(sqlite3.IntegrityError):
+                update_processing_record(processing_id, "approved", self.db_path, **{field: 1})
+        self.assertEqual(get_processing_history(self.db_path), before)
+
+    def test_validates_upload_and_attempt_metadata(self):
+        for value in (None, 42, True, "", " "):
+            with self.subTest(field="upload_id", value=value), self.assertRaisesRegex(ValueError, "upload_id"):
+                save_upload_metadata(value, "invoice.pdf", self.db_path)
+            with self.subTest(field="original_filename", value=value), self.assertRaisesRegex(ValueError, "original_filename"):
+                save_upload_metadata("upload-1", value, self.db_path)
+        for fields in ({"upload_id": 42}, {"upload_id": " "}, {"original_filename": False}):
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, next(iter(fields))):
+                create_processing_record(self.db_path, **fields)
+        self.assertEqual(get_processing_history(self.db_path), [])
+
+    def test_validates_outcomes_and_rejects_missing_records(self):
+        processing_id = create_processing_record(self.db_path)
+        before = get_processing_history(self.db_path)
+        for value in (None, True, [], "processing", "unknown"):
+            with self.subTest(status=value), self.assertRaisesRegex(ValueError, "status"):
+                update_processing_record(processing_id, value, self.db_path)
+        for value in (None, True, "1", 0, -1, 1.5, 2**63):
+            with self.subTest(processing_id=value), self.assertRaisesRegex(ValueError, "processing_id"):
+                update_processing_record(value, "failed", self.db_path)
+        for field, values in {
+            "vendor": [1], "invoice_number": [False], "processing_error": [b"private"],
+            "validation_errors": ["error", ("error",), [1], [float("nan")]],
+            "database_id": [True, 0, 2**63], "review_id": ["1", -1, 1.5],
+        }.items():
+            for value in values:
+                with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, field):
+                    update_processing_record(processing_id, "failed", self.db_path, **{field: value})
+        with self.assertRaises(LookupError):
+            update_processing_record(processing_id + 1, "failed", self.db_path)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            with self.assertRaises(sqlite3.IntegrityError):
+                connection.execute("UPDATE invoice_processing_history SET status = 'unknown'")
+        self.assertEqual(get_processing_history(self.db_path), before)
