@@ -121,7 +121,7 @@ def process_uploaded_invoice(
         raise HTTPException(status_code=500, detail="Could not access the uploaded PDF.") from None
 
     try:
-        return process_invoice_with_database(pdf_path, DATABASE_PATH, layout=layout)
+        return process_invoice_with_database(pdf_path, DATABASE_PATH, layout=layout, upload_id=upload_id.lower())
     except Exception:
         raise HTTPException(status_code=500, detail="Could not process the uploaded PDF.") from None
 

@@ -8,11 +8,12 @@ from uuid import UUID
 
 from fastapi.testclient import TestClient
 
-from app import main
+from app import invoice_pipeline, main
 from app.database import (
     DuplicateInvoiceError,
     ReviewNotPendingError,
     create_processing_record,
+    get_processing_history,
     initialize_database,
     save_invoice,
     save_upload_metadata,
@@ -176,11 +177,11 @@ class InvoiceProcessingApiTest(unittest.TestCase):
         self.enterContext(patch.object(main, "DATABASE_PATH", self.database_path))
         self.pipeline = self.enterContext(patch.object(main, "process_invoice_with_database"))
 
-    def _upload_invoice(self):
+    def _upload_invoice(self, filename="invoice.pdf"):
         root = Path(__file__).resolve().parents[1]
         pdf = (root / "data" / "synthetic" / "pdfs" / "invoice_0001.pdf").read_bytes()
         response = self.client.post("/invoices/upload", files={
-            "file": ("invoice.pdf", pdf, "application/pdf"),
+            "file": (filename, pdf, "application/pdf"),
         })
         self.assertEqual(response.status_code, 201)
         return response.json()["upload_id"]
@@ -195,8 +196,31 @@ class InvoiceProcessingApiTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), result)
         self.pipeline.assert_called_once_with(
-            self.upload_dir / f"{upload_id}.pdf", self.database_path, layout=None
+            self.upload_dir / f"{upload_id}.pdf", self.database_path, layout=None, upload_id=upload_id,
         )
+
+    def test_processing_history_links_upload_and_original_filename(self):
+        filename = "December Supplies.pdf"
+        with patch.object(main, "uuid4", return_value=UUID("d902d661-1d0a-4a8f-a4cd-86f967d1c884")):
+            upload_id = self._upload_invoice(filename)
+        invoice = {
+            "vendor": "Example Supplies", "invoice_number": "INV-0001", "date_iso": "2025-03-05", "currency": "USD",
+            "subtotal": 10, "tax": 1, "total": 11, "line_items": [{"quantity": 1, "unit_price": 10, "line_total": 10}],
+        }
+        self.pipeline.side_effect = invoice_pipeline.process_invoice_with_database
+
+        with patch.object(invoice_pipeline, "extract_invoice_data", return_value=invoice):
+            response = self.client.post(f"/invoices/{upload_id.upper()}/process")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {
+            "invoice": invoice, "status": "approved", "errors": [], "warnings": [], "is_duplicate": False,
+            "processing_error": None, "database_id": 1, "review_id": None,
+        })
+        record, = get_processing_history(self.database_path)
+        self.assertEqual(record["upload_id"], upload_id)
+        self.assertEqual(record["original_filename"], filename)
+        self.assertEqual(record["database_id"], response.json()["database_id"])
 
     def test_passes_each_supported_layout_to_pipeline(self):
         upload_id = self._upload_invoice()
@@ -209,7 +233,7 @@ class InvoiceProcessingApiTest(unittest.TestCase):
 
                 self.assertEqual(response.status_code, 200)
                 self.pipeline.assert_called_once_with(
-                    self.upload_dir / f"{upload_id}.pdf", self.database_path, layout=layout
+                    self.upload_dir / f"{upload_id}.pdf", self.database_path, layout=layout, upload_id=upload_id,
                 )
 
     def test_rejects_invalid_layout_without_calling_pipeline(self):
