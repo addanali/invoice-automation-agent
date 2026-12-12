@@ -230,23 +230,45 @@ def _set_review_decision(connection: sqlite3.Connection, review_id: int, status:
         raise ReviewNotPendingError("No pending review exists for this ID.")
 
 
+def _set_review_processing_decision(
+    connection: sqlite3.Connection, review_id: int, status: str, *, database_id: int | None = None
+) -> None:
+    rows = connection.execute("""
+        SELECT processing_id FROM invoice_processing_history WHERE review_id = ? LIMIT 2
+    """, (review_id,)).fetchall()
+    if not rows:
+        return
+    if len(rows) > 1:
+        raise sqlite3.IntegrityError("Multiple processing records are linked to this review.")
+
+    cursor = connection.execute("""
+        UPDATE invoice_processing_history
+        SET status = ?, database_id = COALESCE(?, database_id)
+        WHERE processing_id = ?
+    """, (status, database_id, rows[0][0]))
+    if cursor.rowcount != 1:
+        raise sqlite3.IntegrityError("Could not update the processing record for this review.")
+
+
 def approve_review(review_id: int, db_path: str | Path) -> int:
     """Save a pending invoice and record approval in the same transaction."""
     with closing(sqlite3.connect(db_path)) as connection, connection:
         # Lock out competing writers before reading the pending review.
-        connection.execute("BEGIN IMMEDIATE")
+        _begin_processing_transaction(connection)
         invoice = json.loads(_get_pending_invoice_json(connection, review_id))
         invoice_id = _insert_invoice(connection, _invoice_values(invoice))
         _set_review_decision(connection, review_id, "approved")
+        _set_review_processing_decision(connection, review_id, "approved", database_id=invoice_id)
         return invoice_id
 
 
 def reject_review(review_id: int, db_path: str | Path) -> None:
     """Record rejection while preserving the original review data."""
     with closing(sqlite3.connect(db_path)) as connection, connection:
-        connection.execute("BEGIN IMMEDIATE")
+        _begin_processing_transaction(connection)
         _get_pending_invoice_json(connection, review_id)
         _set_review_decision(connection, review_id, "rejected")
+        _set_review_processing_decision(connection, review_id, "rejected")
 
 
 def save_upload_metadata(upload_id: str, original_filename: str, db_path: str | Path) -> None:

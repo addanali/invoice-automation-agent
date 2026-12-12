@@ -80,9 +80,11 @@ class InvoiceWorkflowTest(unittest.TestCase):
             status, decided_at = connection.execute(
                 "SELECT status, decided_at FROM review_queue WHERE id = ?", (review_id,)
             ).fetchone()
+            database_id, = connection.execute("SELECT id FROM invoices").fetchone()
         self.assertEqual(status, "approved")
         self.assertIsNotNone(decided_at)
-        self.assertEqual(get_processing_history(self.db_path), [history])
+        self.assertIn(f"Invoice database ID: {database_id}.", output.getvalue())
+        self.assertEqual(get_processing_history(self.db_path), [{**history, "status": "approved", "database_id": database_id}])
 
     def test_valid_unique_invoice_is_automatically_approved_and_saved(self):
         result = self._process_invoice(self.invoice)

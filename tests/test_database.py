@@ -219,6 +219,134 @@ class InvoiceDatabaseTest(unittest.TestCase):
         self.assertEqual(get_all_invoices(self.db_path), [])
         self.assertEqual(self._review_history(review_id), before)
 
+    def _submit_linked_review(self, upload_id="upload-1"):
+        save_upload_metadata(upload_id, "original.pdf", self.db_path)
+        processing_id = create_processing_record(self.db_path, upload_id=upload_id)
+        review_id = submit_invoice_for_review(self.invoice, ["Check total"], [], self.db_path, processing_id=processing_id)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("""
+                UPDATE invoice_processing_history
+                SET started_at = '2025-01-01 00:00:00', completed_at = '2025-01-02 00:00:00',
+                    processing_error = 'Original processing note.'
+                WHERE processing_id = ?
+            """, (processing_id,))
+        return review_id
+
+    def test_linked_review_decisions_preserve_processing_details(self):
+        initialize_database(self.db_path)
+        approval_id = self._submit_linked_review()
+        rejection_id = self._submit_linked_review("upload-2")
+        before_rejection, before_approval = get_processing_history(self.db_path)
+
+        database_id = approve_review(approval_id, self.db_path)
+
+        approved = {**before_approval, "status": "approved", "database_id": database_id}
+        self.assertEqual(get_processing_history(self.db_path), [before_rejection, approved])
+        self.assertEqual(self._review_history(approval_id)[3], "approved")
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+
+        self.assertIsNone(reject_review(rejection_id, self.db_path))
+
+        self.assertEqual(get_processing_history(self.db_path), [{**before_rejection, "status": "rejected"}, approved])
+        self.assertEqual(self._review_history(rejection_id)[3], "rejected")
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+        reviews = [self._review_history(review_id) for review_id in (approval_id, rejection_id)]
+        history = get_processing_history(self.db_path)
+        for review_id in (approval_id, rejection_id):
+            for decide in (approve_review, reject_review):
+                with self.subTest(review_id=review_id, decide=decide.__name__), self.assertRaises(ReviewNotPendingError):
+                    decide(review_id, self.db_path)
+        self.assertEqual([self._review_history(review_id) for review_id in (approval_id, rejection_id)], reviews)
+        self.assertEqual(get_processing_history(self.db_path), history)
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+
+    def test_history_update_failure_rolls_back_both_review_decisions(self):
+        initialize_database(self.db_path)
+        review_id = self._submit_linked_review()
+        before_review = self._review_history(review_id)
+        before_history = get_processing_history(self.db_path)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("""
+                CREATE TRIGGER block_history_decision AFTER UPDATE ON invoice_processing_history
+                BEGIN SELECT RAISE(ABORT, 'Forced history decision failure'); END
+            """)
+
+        for decide in (approve_review, reject_review):
+            with self.subTest(decide=decide.__name__):
+                with self.assertRaisesRegex(sqlite3.IntegrityError, "Forced history decision failure"):
+                    decide(review_id, self.db_path)
+                self.assertEqual(get_all_invoices(self.db_path), [])
+                self.assertEqual(self._review_history(review_id), before_review)
+                self.assertEqual(get_processing_history(self.db_path), before_history)
+
+    def test_duplicate_approval_preserves_pending_review_and_processing_history(self):
+        initialize_database(self.db_path)
+        save_invoice(self.invoice, self.db_path)
+        review_id = self._submit_linked_review()
+        before_review = self._review_history(review_id)
+        before_history = get_processing_history(self.db_path)
+
+        with self.assertRaises(DuplicateInvoiceError):
+            approve_review(review_id, self.db_path)
+
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+        self.assertEqual(self._review_history(review_id), before_review)
+        self.assertEqual(get_processing_history(self.db_path), before_history)
+
+    def test_failed_commit_rolls_back_both_review_decisions(self):
+        initialize_database(self.db_path)
+        review_id = self._submit_linked_review()
+        before_review = self._review_history(review_id)
+        before_history = get_processing_history(self.db_path)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute("""
+                CREATE TABLE deferred_review_reference (
+                    upload_id TEXT REFERENCES uploads (upload_id) DEFERRABLE INITIALLY DEFERRED
+                )
+            """)
+            connection.execute("""
+                CREATE TRIGGER add_deferred_review_reference AFTER UPDATE ON invoice_processing_history
+                BEGIN INSERT INTO deferred_review_reference VALUES ('missing'); END
+            """)
+
+        for decide in (approve_review, reject_review):
+            with self.subTest(decide=decide.__name__):
+                with self.assertRaisesRegex(sqlite3.IntegrityError, "FOREIGN KEY constraint failed"):
+                    decide(review_id, self.db_path)
+                self.assertEqual(get_all_invoices(self.db_path), [])
+                self.assertEqual(self._review_history(review_id), before_review)
+                self.assertEqual(get_processing_history(self.db_path), before_history)
+
+    def test_review_decisions_leave_unlinked_processing_history_untouched(self):
+        initialize_database(self.db_path)
+        create_processing_record(self.db_path)
+        before = get_processing_history(self.db_path)
+        approval_id = submit_invoice_for_review(self.invoice, [], [], self.db_path)
+        rejection_id = submit_invoice_for_review(self.invoice, [], [], self.db_path)
+
+        self.assertEqual(approve_review(approval_id, self.db_path), 1)
+        self.assertIsNone(reject_review(rejection_id, self.db_path))
+
+        self.assertEqual(get_pending_reviews(self.db_path), [])
+        self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
+        self.assertEqual(get_processing_history(self.db_path), before)
+
+    def test_ambiguous_review_link_rolls_back_without_updating_history(self):
+        initialize_database(self.db_path)
+        review_id = self._submit_linked_review()
+        extra_id = create_processing_record(self.db_path)
+        update_processing_record(extra_id, "pending_review", self.db_path, review_id=review_id)
+        before_review = self._review_history(review_id)
+        before_history = get_processing_history(self.db_path)
+
+        for decide in (approve_review, reject_review):
+            with self.subTest(decide=decide.__name__):
+                with self.assertRaisesRegex(sqlite3.IntegrityError, "Multiple processing records"):
+                    decide(review_id, self.db_path)
+                self.assertEqual(get_all_invoices(self.db_path), [])
+                self.assertEqual(self._review_history(review_id), before_review)
+                self.assertEqual(get_processing_history(self.db_path), before_history)
+
     def test_saves_distinct_ids_and_restores_complete_invoices(self):
         initialize_database(self.db_path)
         second = {**self.invoice, "invoice_number": "INV-0002"}
