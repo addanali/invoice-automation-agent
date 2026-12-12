@@ -15,6 +15,7 @@ from app.database import (
     get_approved_invoice_summaries,
     get_dashboard_metrics,
     get_pending_reviews,
+    get_processing_history,
     initialize_database,
     reject_review,
     save_upload_metadata,
@@ -131,6 +132,20 @@ def list_approved_invoices() -> list[dict]:
         return get_approved_invoice_summaries(DATABASE_PATH)
     except Exception:
         raise HTTPException(status_code=500, detail="Could not load approved invoices.") from None
+
+
+@app.get("/invoices/history")
+def list_processing_history() -> list[dict]:
+    fields = (
+        "processing_id", "original_filename", "vendor", "invoice_number", "status",
+        "validation_errors", "processing_error", "started_at", "completed_at",
+    )
+    try:
+        initialize_database(DATABASE_PATH)
+        history = get_processing_history(DATABASE_PATH)
+        return [{field: record[field] for field in fields} for record in history]
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not load processing history.") from None
 
 
 @app.get("/reviews/pending")

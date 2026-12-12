@@ -12,9 +12,12 @@ from app import main
 from app.database import (
     DuplicateInvoiceError,
     ReviewNotPendingError,
+    create_processing_record,
     initialize_database,
     save_invoice,
+    save_upload_metadata,
     submit_invoice_for_review,
+    update_processing_record,
 )
 from app.main import app
 
@@ -431,3 +434,77 @@ class ApprovedInvoicesApiTest(unittest.TestCase):
 
         self.assertEqual(response.status_code, 500)
         self.assertEqual(response.json(), {"detail": "Could not load approved invoices."})
+
+
+class ProcessingHistoryApiTest(unittest.TestCase):
+    def setUp(self):
+        self.client = self.enterContext(TestClient(app))
+        directory = self.enterContext(TemporaryDirectory())
+        self.db_path = Path(directory) / "invoices.db"
+        self.enterContext(patch.object(main, "DATABASE_PATH", self.db_path))
+
+    def test_returns_only_history_fields_with_decoded_errors_and_nullable_values(self):
+        initialize_database(self.db_path)
+        save_upload_metadata("upload-1", "invoice.pdf", self.db_path)
+        processing_id = create_processing_record(self.db_path, upload_id="upload-1")
+        errors = ['Check "total"', "Check tax"]
+        update_processing_record(
+            processing_id, "failed", self.db_path, vendor="Example Supplies", invoice_number="INV-1",
+            validation_errors=errors, processing_error="Could not submit the invoice for review.",
+        )
+        incomplete = create_processing_record(self.db_path)
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.execute(
+                "UPDATE invoice_processing_history SET started_at = ?, completed_at = ? WHERE processing_id = ?",
+                ("2025-01-01 01:00:00", "2025-01-01 01:00:01", processing_id),
+            )
+            connection.execute(
+                "UPDATE invoice_processing_history SET started_at = ? WHERE processing_id = ?",
+                ("2025-01-02 01:00:00", incomplete),
+            )
+
+        response = self.client.get("/invoices/history")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [
+            {
+                "processing_id": incomplete, "original_filename": None, "vendor": None, "invoice_number": None,
+                "status": "processing", "validation_errors": [], "processing_error": None,
+                "started_at": "2025-01-02 01:00:00", "completed_at": None,
+            },
+            {
+                "processing_id": processing_id, "original_filename": "invoice.pdf", "vendor": "Example Supplies",
+                "invoice_number": "INV-1", "status": "failed", "validation_errors": errors,
+                "processing_error": "Could not submit the invoice for review.",
+                "started_at": "2025-01-01 01:00:00", "completed_at": "2025-01-01 01:00:01",
+            },
+        ])
+
+    def test_orders_by_start_time_then_descending_processing_id(self):
+        initialize_database(self.db_path)
+        first, second, third = (create_processing_record(self.db_path) for _ in range(3))
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
+            connection.executemany(
+                "UPDATE invoice_processing_history SET started_at = ? WHERE processing_id = ?",
+                [("2025-01-02 01:00:00", first), ("2025-01-01 01:00:00", second), ("2025-01-02 01:00:00", third)],
+            )
+
+        response = self.client.get("/invoices/history")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([record["processing_id"] for record in response.json()], [third, first, second])
+
+    def test_returns_empty_history_for_new_database(self):
+        response = self.client.get("/invoices/history")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [])
+
+    def test_database_failures_return_safe_http_500(self):
+        for operation in ("initialize_database", "get_processing_history"):
+            with self.subTest(operation=operation):
+                with patch.object(main, operation, side_effect=sqlite3.OperationalError("Private database details")):
+                    response = self.client.get("/invoices/history")
+
+                self.assertEqual(response.status_code, 500)
+                self.assertEqual(response.json(), {"detail": "Could not load processing history."})

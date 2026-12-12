@@ -182,3 +182,87 @@ else:
             for column, key in zip(cells, APPROVED_INVOICE_COLUMNS):
                 value = invoice[key]
                 column.text(str(value) if value is not None else "Unavailable")
+
+
+PROCESSING_HISTORY_URL = "http://127.0.0.1:8000/invoices/history"
+HISTORY_COLUMNS = {
+    "processing_id": "Processing ID",
+    "original_filename": "Original Filename",
+    "vendor": "Vendor",
+    "invoice_number": "Invoice Number",
+    "status": "Status",
+    "started_at": "Started (UTC)",
+    "completed_at": "Completed (UTC)",
+}
+HISTORY_STATUS_LABELS = {
+    "processing": "◌ Processing",
+    "approved": "✓ Approved",
+    "pending_review": "◷ Pending review",
+    "rejected": "✕ Rejected",
+    "duplicate": "≡ Duplicate",
+    "failed": "! Failed",
+}
+HISTORY_OPTIONAL_TEXT_FIELDS = (
+    "original_filename", "vendor", "invoice_number", "started_at", "completed_at", "processing_error",
+)
+
+
+def is_processing_record(record):
+    required_fields = HISTORY_COLUMNS.keys() | {"validation_errors", "processing_error"}
+    if not isinstance(record, dict) or not required_fields <= record.keys():
+        return False
+    if type(record["processing_id"]) is not int or record["processing_id"] < 1:
+        return False
+    status = record["status"]
+    if not isinstance(status, str) or status not in HISTORY_STATUS_LABELS:
+        return False
+    errors = record["validation_errors"]
+    return (
+        isinstance(errors, list)
+        and all(isinstance(error, str) for error in errors)
+        and all(record[key] is None or isinstance(record[key], str) for key in HISTORY_OPTIONAL_TEXT_FIELDS)
+    )
+
+
+def display_processing_history(history):
+    headers = st.columns(len(HISTORY_COLUMNS))
+    for column, label in zip(headers, HISTORY_COLUMNS.values()):
+        column.caption(label)
+
+    for record in history:
+        columns = st.columns(len(HISTORY_COLUMNS))
+        for column, field in zip(columns, HISTORY_COLUMNS):
+            value = record[field]
+            if field == "status":
+                value = HISTORY_STATUS_LABELS[value]
+            column.text(str(value) if value else "Unavailable")
+
+        errors = record["validation_errors"]
+        processing_error = record["processing_error"]
+        if errors or processing_error:
+            with st.expander(f"Details for processing ID {record['processing_id']}"):
+                if errors:
+                    st.caption("Validation errors")
+                    for error in errors:
+                        st.text(error)
+                if processing_error:
+                    st.caption("Processing error")
+                    st.text(processing_error)
+
+
+st.header("Processing History")
+
+try:
+    with urlopen(PROCESSING_HISTORY_URL, timeout=5) as response:
+        history = json.load(response)
+except (HTTPError, OSError):
+    st.error("Could not load processing history. Check that the FastAPI backend is running.")
+except ValueError:
+    st.error("The backend returned an invalid processing history response.")
+else:
+    if not isinstance(history, list) or not all(is_processing_record(record) for record in history):
+        st.error("The backend returned an invalid processing history response.")
+    elif not history:
+        st.info("No processing attempts yet")
+    else:
+        display_processing_history(history)
