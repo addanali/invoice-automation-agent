@@ -297,3 +297,44 @@ class InvoiceReviewApiTest(unittest.TestCase):
                 self.assertEqual(self.client.post(f"/reviews/{review_id}/approve").status_code, 422)
         self.initialize.assert_not_called()
         self.approve.assert_not_called()
+
+
+class DashboardMetricsApiTest(unittest.TestCase):
+    def setUp(self):
+        self.client = self.enterContext(TestClient(app))
+        directory = self.enterContext(TemporaryDirectory())
+        self.database_path = Path(directory) / "invoices.db"
+        self.enterContext(patch.object(main, "DATABASE_PATH", self.database_path))
+
+    def test_returns_dashboard_metrics(self):
+        metrics = {
+            "total_saved_invoices": 3, "pending_reviews": 2, "approved_reviews": 1,
+            "rejected_reviews": 4, "total_reviews": 7,
+        }
+        with patch.object(main, "get_dashboard_metrics", return_value=metrics) as get_metrics:
+            response = self.client.get("/metrics")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), metrics)
+        get_metrics.assert_called_once_with(self.database_path)
+
+    def test_initializes_database_before_reading_metrics(self):
+        self.assertFalse(self.database_path.exists())
+
+        response = self.client.get("/metrics")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(self.database_path.is_file())
+        self.assertEqual(response.json(), {
+            "total_saved_invoices": 0, "pending_reviews": 0, "approved_reviews": 0,
+            "rejected_reviews": 0, "total_reviews": 0,
+        })
+
+    def test_database_failures_return_safe_http_500(self):
+        for operation in ("initialize_database", "get_dashboard_metrics"):
+            with self.subTest(operation=operation):
+                with patch.object(main, operation, side_effect=sqlite3.OperationalError("Private database details")):
+                    response = self.client.get("/metrics")
+
+                self.assertEqual(response.status_code, 500)
+                self.assertEqual(response.json(), {"detail": "Could not load dashboard metrics."})

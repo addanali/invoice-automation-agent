@@ -12,6 +12,7 @@ from app.database import (
     DuplicateInvoiceError,
     ReviewNotPendingError,
     approve_review,
+    get_dashboard_metrics,
     get_pending_reviews,
     initialize_database,
     reject_review,
@@ -149,3 +150,12 @@ def reject_pending_review(review_id: ReviewID) -> dict[str, str]:
     except Exception:
         raise HTTPException(status_code=500, detail="Could not reject the review.") from None
     return {"message": "Review rejected."}
+
+
+@app.get("/metrics")
+def dashboard_metrics() -> dict[str, int]:
+    try:
+        initialize_database(DATABASE_PATH)
+        return get_dashboard_metrics(DATABASE_PATH)
+    except Exception:
+        raise HTTPException(status_code=500, detail="Could not load dashboard metrics.") from None
