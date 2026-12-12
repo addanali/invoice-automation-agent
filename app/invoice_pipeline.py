@@ -5,6 +5,7 @@ import sqlite3
 
 from app.database import (
     DuplicateInvoiceError,
+    create_processing_record,
     get_all_invoices,
     initialize_database,
     save_invoice,
@@ -69,10 +70,13 @@ def process_invoice_with_database(
     db_path: str | Path,
     *,
     layout: str | None = None,
+    upload_id: str | None = None,
+    original_filename: str | None = None,
 ) -> dict:
-    """Process an invoice, then save it or queue it for human review."""
+    """Record the attempt, then process the invoice and save or queue it."""
     try:
         initialize_database(db_path)
+        create_processing_record(db_path, upload_id=upload_id, original_filename=original_filename)
         existing_invoices = get_all_invoices(db_path)
     except (sqlite3.Error, OSError, TypeError, ValueError, OverflowError):
         return {

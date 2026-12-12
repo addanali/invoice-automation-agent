@@ -5,7 +5,14 @@ import unittest
 from unittest.mock import patch
 
 from app import invoice_pipeline as pipeline
-from app.database import get_all_invoices, get_pending_reviews, initialize_database, save_invoice
+from app.database import (
+    get_all_invoices,
+    get_pending_reviews,
+    get_processing_history,
+    initialize_database,
+    save_invoice,
+    save_upload_metadata,
+)
 from app.invoice_extraction import InvoiceAPIError
 
 
@@ -104,12 +111,89 @@ class ProcessInvoiceTest(unittest.TestCase):
         self.assertFalse(self.db_path.exists())
         result = pipeline.process_invoice_with_database(self.path, self.db_path, layout="classic")
 
-        self.assertEqual(result["status"], "approved")
-        self.assertEqual(result["database_id"], 1)
-        self.assertIsNone(result["review_id"])
+        self.assertEqual(result, {
+            "invoice": self.invoice,
+            "status": "approved",
+            "errors": [],
+            "warnings": [],
+            "is_duplicate": False,
+            "processing_error": None,
+            "database_id": 1,
+            "review_id": None,
+        })
         self.assertEqual(get_all_invoices(self.db_path), [self.invoice])
         self.assertEqual(get_pending_reviews(self.db_path), [])
         self.extract_invoice_data.assert_called_once_with("Sample invoice text", layout="classic")
+        record, = get_processing_history(self.db_path)
+        self.assertIsNone(record["upload_id"])
+        self.assertIsNone(record["original_filename"])
+
+    def test_database_pipeline_commits_attempt_before_loading_invoices_and_extracting(self):
+        initialize_database(self.db_path)
+        save_upload_metadata("upload-1", "Supplier invoice.pdf", self.db_path)
+        history_snapshots = []
+
+        def load_invoices(db_path):
+            history_snapshots.append(get_processing_history(db_path))
+            return get_all_invoices(db_path)
+
+        def extract_pdf_text(_):
+            history_snapshots.append(get_processing_history(self.db_path))
+            return "Sample invoice text"
+
+        self.extract_pdf_text.side_effect = extract_pdf_text
+        with patch.object(pipeline, "get_all_invoices", side_effect=load_invoices):
+            result = pipeline.process_invoice_with_database(self.path, self.db_path, upload_id="upload-1")
+
+        self.assertEqual(result["status"], "approved")
+        record, = get_processing_history(self.db_path)
+        self.assertEqual(history_snapshots, [[record], [record]])
+        self.assertEqual(record["status"], "processing")
+        self.assertIsNotNone(record["started_at"])
+        self.assertIsNone(record["completed_at"])
+        self.assertEqual(record["upload_id"], "upload-1")
+        self.assertEqual(record["original_filename"], "Supplier invoice.pdf")
+
+    def test_database_pipeline_creates_distinct_attempts_for_the_same_upload(self):
+        initialize_database(self.db_path)
+        save_upload_metadata("upload-1", "Supplier invoice.pdf", self.db_path)
+
+        first = pipeline.process_invoice_with_database(self.path, self.db_path, upload_id="upload-1")
+        second = pipeline.process_invoice_with_database(self.path, self.db_path, upload_id="upload-1")
+
+        self.assertEqual((first["status"], second["status"]), ("approved", "duplicate"))
+        newer, older = get_processing_history(self.db_path)
+        self.assertNotEqual(newer["processing_id"], older["processing_id"])
+        for record in (newer, older):
+            self.assertEqual(record["upload_id"], "upload-1")
+            self.assertEqual(record["status"], "processing")
+
+    def test_database_pipeline_keeps_explicit_filename_without_an_upload_id(self):
+        result = pipeline.process_invoice_with_database(self.path, self.db_path, original_filename="legacy.pdf")
+
+        self.assertEqual(result["status"], "approved")
+        record, = get_processing_history(self.db_path)
+        self.assertIsNone(record["upload_id"])
+        self.assertEqual(record["original_filename"], "legacy.pdf")
+
+    def test_database_pipeline_rejects_unknown_upload_id_before_processing(self):
+        with patch.object(pipeline, "get_all_invoices") as load_invoices:
+            result = pipeline.process_invoice_with_database(self.path, self.db_path, upload_id="missing")
+
+        self.assertEqual(result, {
+            "invoice": None,
+            "status": "failed",
+            "errors": [],
+            "warnings": [],
+            "is_duplicate": None,
+            "processing_error": "Could not load the invoice database.",
+            "database_id": None,
+            "review_id": None,
+        })
+        self.assertEqual(get_processing_history(self.db_path), [])
+        load_invoices.assert_not_called()
+        self.extract_pdf_text.assert_not_called()
+        self.extract_invoice_data.assert_not_called()
 
     def test_database_pipeline_does_not_save_existing_duplicate(self):
         existing = {**self.invoice, "vendor": " example supplies ", "invoice_number": "inv-0001"}
@@ -227,6 +311,8 @@ class ProcessInvoiceTest(unittest.TestCase):
         self.assertIsNone(result["database_id"])
         self.assertEqual(result["processing_error"], "Could not load the invoice database.")
         self.extract_pdf_text.assert_not_called()
+        record, = get_processing_history(self.db_path)
+        self.assertEqual(record["status"], "processing")
 
     def test_database_pipeline_handles_save_failure(self):
         with patch.object(pipeline, "save_invoice", side_effect=sqlite3.Error("Private write details")):
