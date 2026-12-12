@@ -172,6 +172,33 @@ class ExtractInvoiceDataTest(unittest.TestCase):
         with self.assertRaisesRegex(extraction.InvoiceResponseError, "invalid JSON"):
             extraction.extract_invoice_data(self.text)
 
+    def test_rejects_duplicate_top_level_key(self):
+        self.generate.return_value.text = '{"vendor": "Other supplier", ' + json.dumps(self.invoice)[1:]
+
+        with self.assertRaisesRegex(extraction.InvoiceResponseError, r"^Gemini returned JSON with duplicate keys\.$"):
+            extraction.extract_invoice_data(self.text)
+
+    def test_rejects_duplicate_line_item_key(self):
+        self.generate.return_value.text = json.dumps(self.invoice).replace('"quantity": 2', '"quantity": 1, "quantity": 2')
+
+        with self.assertRaisesRegex(extraction.InvoiceResponseError, r"^Gemini returned JSON with duplicate keys\.$"):
+            extraction.extract_invoice_data(self.text)
+
+    def test_accepts_null_or_uppercase_ascii_currency_code(self):
+        for currency in (None, "USD", "EUR"):
+            with self.subTest(currency=currency):
+                self.generate.return_value.text = json.dumps({**self.invoice, "currency": currency})
+
+                self.assertEqual(extraction.extract_invoice_data(self.text)["currency"], currency)
+
+    def test_rejects_currency_other_than_three_uppercase_ascii_letters(self):
+        for currency in ("US Dollars", "usd", "US1", "US", "ÉUR", "USD ", ""):
+            with self.subTest(currency=currency):
+                self.generate.return_value.text = json.dumps({**self.invoice, "currency": currency})
+
+                with self.assertRaisesRegex(extraction.InvoiceResponseError, "invalid currency code"):
+                    extraction.extract_invoice_data(self.text)
+
     def test_rejects_unexpected_structures(self):
         invalid_invoices = [
             [],

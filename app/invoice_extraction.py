@@ -4,6 +4,7 @@ from datetime import datetime
 import json
 import math
 from pathlib import Path
+import re
 
 from dotenv import dotenv_values
 from google import genai
@@ -98,6 +99,13 @@ class InvoiceResponseError(InvoiceExtractionError):
     """Gemini returned an empty or malformed response."""
 
 
+def _unique_json_object(pairs: list[tuple[str, object]]) -> dict:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise InvoiceResponseError("Gemini returned JSON with duplicate keys.")
+    return result
+
+
 def _validate_fields(data: dict, fields: dict) -> None:
     for name, kind in fields.items():
         value = data[name]
@@ -182,13 +190,16 @@ def extract_invoice_data(text: str, *, layout: str | None = None) -> dict:
     if response_text is None or (isinstance(response_text, str) and not response_text.strip()):
         raise InvoiceResponseError("Gemini returned an empty response.")
     try:
-        data = json.loads(response_text)
+        data = json.loads(response_text, object_pairs_hook=_unique_json_object)
     except (ValueError, TypeError, RecursionError):
         raise InvoiceResponseError("Gemini returned invalid JSON.") from None
 
     if not isinstance(data, dict) or data.keys() != RESPONSE_SCHEMA["properties"].keys():
         raise InvoiceResponseError("Gemini returned unexpected invoice fields.")
     _validate_fields(data, INVOICE_FIELDS)
+    currency = data["currency"]
+    if currency is not None and re.fullmatch(r"[A-Z]{3}", currency) is None:
+        raise InvoiceResponseError("Gemini returned an invalid currency code.")
 
     if not isinstance(data["line_items"], list):
         raise InvoiceResponseError("Gemini returned an invalid line_items list.")
